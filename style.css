@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  --base: #090d13;
+  --fg: #edf1ef;
+  --body: #bdc8cc;
+  --muted: #9eaeb4;
+  --cyan: #96d7ce;
+  --gold: #dec48c;
+  --line: #293238;
+  font-family: "Source Sans 3", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* {box-sizing: border-box}
+html {background: var(--base); scroll-padding-top: 5.9rem}
+body {margin: 0; color: var(--body); font-size: 1rem; line-height: 1.77; overflow-wrap: break-word}
+a {color: var(--cyan); text-decoration-color: #4b7777; text-underline-offset: .22em}
+a:hover {color: #c3f1e9; text-decoration-color: currentColor}
+a:focus-visible, summary:focus-visible {outline: 2px solid var(--gold); outline-offset: 4px}
+.skip {position: absolute; left: 1rem; top: -8rem; background: var(--base); padding: .4rem 1rem; z-index: 9}
+.skip:focus {top: .4rem}
+.wrap {width: min(67rem, calc(100% - 4rem)); margin-inline: auto}
+.topbar {position: sticky; top: 0; z-index: 4; background: #0d1117; border-bottom: 1px solid var(--line)}
+.bar-inner, nav, .section-head, .footer-inner {display: flex; align-items: center; justify-content: space-between; gap: 1.4rem}
+.bar-inner {min-height: 4.8rem}
+.brand, nav a, .work, .bio-links a, .footer-inner a {text-decoration: none}
+.brand {color: var(--fg); font-size: 1.45rem; font-weight: 700; white-space: nowrap}
+nav {flex-wrap: wrap; gap: 1.7rem}
+nav a {padding: .24rem 0; color: var(--body); border-bottom: 2px solid transparent}
+nav [aria-current="page"], nav a:hover {color: var(--cyan); border-color: var(--cyan)}
+main:focus {outline: none}
+.hero {background: var(--base) url("assets/field.webp") center bottom / 100% auto no-repeat}
+.profile {display: grid; grid-template-columns: 9rem minmax(0, 43rem); gap: 2.35rem; align-items: start; padding-block: 4.4rem 2.8rem}
+.avatar {width: 9rem; height: auto; border-radius: 50%; border: 1px solid #536367; background: #111d22}
+h1, h2, h3 {color: var(--fg); margin: 0; line-height: 1.4}
+h1 {font-size: 2.75rem; font-weight: 720}
+h2 {font-size: 1.65rem; font-weight: 650}
+h3 {font-size: 1.08rem; font-weight: 650}
+p {margin: .65rem 0 0}
+strong {color: var(--fg); font-weight: 650}
+.bio h1 {display: inline-block; border-bottom: 2px solid var(--cyan); padding: 0 .12rem .16rem 0}
+.bio h1 + p {margin-top: 1rem}
+.bio-links {display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; font-size: .95rem}
+.primary {border: 1px solid #4f7979; background: #111d21; border-radius: 4px; padding: .3rem .8rem}
+.primary:hover {background: #192e31}
+.block {border-top: 1px solid var(--line); padding: 1.95rem 0 2.2rem}
+.block h2, .section-head {margin-bottom: 1.05rem}
+.section-head h2 {margin: 0}
+.section-head a, .work span, .venue {font-size: .9rem}
+.timeline {list-style: none; padding: 0; margin: 0}
+.event {display: grid; grid-template-columns: 5.1rem minmax(0, 1fr); gap: 1.25rem; position: relative}
+.event::before {content: ""; position: absolute; top: 0; bottom: 0; left: 5.1rem; border-left: 1px solid #685c40}
+.event:first-child::before {top: 1.33rem}
+.event:last-child::before {bottom: auto; height: 1.34rem}
+.event:only-child::before {display: none}
+.year {position: relative; text-align: right; color: var(--gold); font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: .6rem .8rem 0 0}
+.year::after {content: ""; position: absolute; right: -4px; top: 1.1rem; border: 2px solid var(--gold); width: 9px; height: 9px; border-radius: 50%; background: var(--base); box-sizing: border-box}
+.event > div {padding: .48rem 0 .82rem}
+.event + .event > div {border-top: 1px solid #20292f}
+.event h3 {line-height: 1.65}
+.event p {margin-top: .12rem; color: var(--muted)}
+.event p a {white-space: nowrap; margin-left: .24rem}
+details {margin-top: .75rem}
+summary {cursor: pointer; color: var(--cyan); width: fit-content; padding: .2rem 0}
+details[open] > ol {margin-top: .55rem}
+.works {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem}
+.work {display: block; color: var(--body)}
+.work img, .paper img {width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border: 1px solid var(--line); border-radius: 5px}
+.work:focus-within img {border-color: #638d89}
+.work div {padding-top: .65rem}
+.work span, .venue {color: var(--cyan)}
+.work h3 {margin-top: .18rem}
+.work h3 a, .citation h2 a {color: var(--fg); text-decoration: none}
+.work h3 a:hover, .citation h2 a:hover {color: var(--cyan); text-decoration: underline}
+.work-note {display: inline-block; margin-top: .45rem; font-size: .9rem}
+.inner {padding-block: 3.2rem 2.8rem; min-height: 76vh}
+.inner > h1 {font-size: 2.3rem; margin-bottom: .8rem}
+.lead {max-width: 46rem; margin-bottom: 2rem}
+.paper {display: grid; grid-template-columns: minmax(13rem, 28%) 1fr; gap: 2rem; padding-block: 1.8rem; align-items: start; border-top: 1px solid var(--line)}
+.paper h2 {font-size: 1.45rem; margin-top: .3rem}
+.paper-meta .venue {margin: 0 0 .55rem}
+.paper-meta img {margin-top: .6rem}
+.citation {min-width: 0}
+.citation h2 {margin-top: 0}
+.authors {color: var(--muted); margin: .35rem 0 .7rem; font-size: .95rem}
+.resources {display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: .7rem; font-size: .95rem}
+.first {margin-top: 1.5rem}
+.long .event {grid-template-columns: 6.5rem minmax(0,1fr)}
+.long .event::before {left: 6.5rem}
+.narrow p {max-width: 48rem}
+.narrow > h3 {margin-top: 1.2rem}
+.service-list {display: grid; grid-template-columns: 3.4rem 1fr; gap: .6rem; margin-bottom: 0}
+.service-list dt {color: var(--cyan)}
+.service-list dd {margin: 0}
+footer {background: #0d1117; border-top: 1px solid var(--line)}
+.footer-inner {padding-block: 1.4rem; font-size: .9rem; color: var(--muted)}
+@media(max-width: 720px) {
+  html {scroll-padding-top: 1rem}
+  .topbar {position: static}
+  .wrap {width: calc(100% - 2.4rem)}
+  .bar-inner {align-items: start; flex-direction: column; gap: .25rem; padding-block: .6rem}
+  nav {font-size: .9rem; gap: .25rem 1.05rem}
+  .profile {grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-block: 2.5rem 2rem}
+  .avatar {width: 5rem}
+  .bio {display: contents}
+  .bio h1 {align-self: center; justify-self: start; font-size: 1.8rem; grid-column: 2; grid-row: 1; text-wrap: balance}
+  .bio h1 + p {margin-top: 0}
+  .bio p, .bio-links {grid-column: 1 / -1; margin: 0}
+  .avatar {grid-row: 1; align-self: center}
+  .hero {background-size: auto 70%}
+  .works {grid-template-columns: 1fr; gap: 1.25rem}
+  .work {display: grid; grid-template-columns: minmax(6rem, 32%) 1fr; gap: 1rem; align-items: center}
+  .work div {padding: 0}
+  .inner {padding-top: 2rem}
+  .paper {grid-template-columns: 1fr; gap: 1rem}
+  .paper img {max-width: 28rem}
+  .event {grid-template-columns: 4.35rem minmax(0,1fr); gap: .95rem}
+  .event::before {left: 4.35rem}
+  .long .event {grid-template-columns: 5.85rem minmax(0,1fr)}
+  .long .event::before {left: 5.85rem}
+  .year {font-size: .83rem}
+  .section-head {gap: .65rem}
+}
+@media print {
+  :root {color-scheme: light; --base: white; --fg: black; --body: #222; --cyan: #164d4a; --gold: #544421; --muted: #444}
+  .topbar, .bio-links, .skip, footer {display: none}
+  .hero {background: none}
+  .block, .paper, .event {break-inside: avoid}
+}

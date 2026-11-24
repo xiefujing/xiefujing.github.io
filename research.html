@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="机器人感知与智能导航研究，涵盖语义地图、移动机器人定位与开放词汇物体导航。">
+  <title>机器人感知与导航 · 研究论文</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">机器人导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="research.html" aria-current="page">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner" tabindex="-1">
+    <h1>研究论文</h1>
+    <p class="lead">机器人如何在物体被移动、通道临时关闭的环境里找到目标？这些论文从激光定位、地图表示和搜索策略三个角度研究这个问题。</p>
+    <article id="search" class="paper">
+      <div class="paper-meta">
+        <p class="venue">IEEE Robotics and Automation Letters · 2026</p>
+        <img src="assets/search.webp" alt="根据语义地图搜索多个候选房间的示意图" width="480" height="270" loading="lazy">
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h2>
+        <p class="authors" lang="en">Fujing Xie, Sören Schwertfeger, Hermann Blum</p>
+        <p>杯子被挪走后，机器人还能去哪里找？这项工作用语义地图记录较稳定的房间结构，再由语言模型推断目标可能出现的位置。机器人边走边观察，在仿真和实机中都测试了物体移动或未被预先标记的情况。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2507.12753">arXiv</a><a href="https://arxiv.org/pdf/2507.12753">全文 PDF</a><a href="https://github.com/xiexiexiaoxiexie/osmAG-LLM">代码与数据</a></div>
+      </div>
+    </article>
+    <article id="diffusion" class="paper">
+      <div class="paper-meta">
+        <p class="venue">arXiv 预印本 · 2026</p>
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2611.15093">Decide Before You Move: Diffusion-Generated Search Reference for Zero-Shot Open-Vocabulary Object Navigation in Semi-Static Environments</a></h2>
+        <p class="authors" lang="en">Yuxuan Feng, Fujing Xie, Sören Schwertfeger, Hermann Blum</p>
+        <p>PreNav 在机器人出发前生成一条搜索参考路径。语言模型根据物体与家具的常见位置关系估计搜索区域，条件扩散模型把它转成有先后顺序的路线。机器人沿途检测目标，发现后再靠近；实验覆盖仿真场景和实物被移动的室内场景。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2611.15093">arXiv</a><a href="https://arxiv.org/pdf/2611.15093">全文 PDF</a></div>
+      </div>
+    </article>
+    <article id="wifi" class="paper">
+      <div class="paper-meta">
+        <p class="venue">IEEE ROBIO · 2026</p>
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2508.10144">WiFi-based Global Localization in Large-Scale Environments Leveraging Structural Priors from osmAG</a></h2>
+        <p class="authors" lang="en">Xu Ma, Jiajie Zhang, Fujing Xie, Sören Schwertfeger</p>
+        <p>WiFi 信号穿墙后会衰减。把地图中的墙体纳入传播模型，可以先估计接入点的位置，再根据机器人接收到的信号反推其位置。在一座多层建筑中，即使进入没有采集 WiFi 指纹的区域，平均定位误差仍为 3.83 米。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2508.10144">arXiv</a><a href="https://arxiv.org/pdf/2508.10144">全文 PDF</a></div>
+      </div>
+    </article>
+    <article id="nav" class="paper">
+      <div class="paper-meta">
+        <p class="venue">arXiv 预印本 · 2026</p>
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2603.28271">osmAG-Nav: A Hierarchical Semantic Topometric Navigation Stack for Robust Lifelong Indoor Autonomy</a></h2>
+        <p class="authors" lang="en">Yongqi Zhang, Jiajie Zhang, Chengqian Li, Fujing Xie, Sören Schwertfeger</p>
+        <p>这套 ROS 2 导航系统把跨楼层选路与机器人身边的避障分开处理。全局规划器在通道连接图上选择路线，局部控制器只需维护机器人周围的一小块栅格地图，让导航范围扩大时的局部地图内存开销保持稳定。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2603.28271">arXiv</a><a href="https://arxiv.org/pdf/2603.28271">全文 PDF</a></div>
+      </div>
+    </article>
+    <article id="planning" class="paper">
+      <div class="paper-meta">
+        <p class="venue">IEEE/RSJ IROS · 2025</p>
+        <img src="assets/planning.webp" alt="根据通行条件改选跨楼层路线的示意图" width="480" height="270" loading="lazy">
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2409.08493">Intelligent LiDAR Navigation: Leveraging External Information and Semantic Maps with LLM as Copilot</a></h2>
+        <p class="authors" lang="en">Fujing Xie, Jiajie Zhang, Sören Schwertfeger</p>
+        <p>一份电梯检修通知可以改变机器人的可行路线。系统让语言模型把通知或门禁信息与语义地图中的位置关联起来，辅助全局选路，再由 ROS 导航模块执行运动。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2409.08493">arXiv</a><a href="https://arxiv.org/pdf/2409.08493">全文 PDF</a><a href="https://github.com/xiexiexiaoxiexie/Intelligent-LiDAR-Navigation-LLM-as-Copilot">代码与演示</a></div>
+      </div>
+    </article>
+    <article id="hierarchy" class="paper">
+      <div class="paper-meta">
+        <p class="venue">IEEE ROBIO · 2024</p>
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2403.08228">Empowering Robot Path Planning with Large Language Models: osmAG Map Topology &amp; Hierarchy Comprehension with LLMs</a></h2>
+        <p class="authors" lang="en">Fujing Xie, Sören Schwertfeger</p>
+        <p>如果把地图写成文字，模型能读出哪两个房间相连、哪个房间属于哪一层吗？研究用 osmAG 编码空间的连接与包含关系，通过地图问答任务评估通用语言模型，并测试小型模型经过微调后的表现。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2403.08228">arXiv</a><a href="https://arxiv.org/pdf/2403.08228">全文 PDF</a><a href="https://github.com/xiefujing/LLM-osmAG-Comprehension">代码与数据</a></div>
+      </div>
+    </article>
+    <article id="localize" class="paper">
+      <div class="paper-meta">
+        <p class="venue">IEEE Robotics and Automation Letters · Vol. 9, No. 1</p>
+        <img src="assets/localize.webp" alt="激光扫描与建筑墙面匹配的示意图" width="480" height="270" loading="lazy">
+      </div>
+      <div class="citation">
+        <h2 lang="en"><a href="https://arxiv.org/abs/2308.05593">Robust Lifelong Indoor LiDAR Localization using the Area Graph</a></h2>
+        <p class="authors" lang="en">Fujing Xie, Sören Schwertfeger</p>
+        <p>办公家具会移动，墙体和门的位置却长期稳定。该方法先从三维激光点云中过滤杂物，再将剩余观测与建筑结构匹配。在 WiFi 提供粗略初始位置后，机器人通过加权点到线匹配持续跟踪位姿。</p>
+        <div class="resources"><a href="https://arxiv.org/abs/2308.05593">arXiv</a><a href="https://arxiv.org/pdf/2308.05593">全文 PDF</a><a href="https://doi.org/10.1109/LRA.2023.3334158">期刊版本</a><a href="https://robotics.shanghaitech.edu.cn/static/videos/AreaGraphLocalization.mp4">实验视频</a></div>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body>
+</html>

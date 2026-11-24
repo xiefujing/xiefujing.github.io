@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="机器人感知与智能导航研究，涵盖语义地图、移动机器人定位与开放词汇物体导航。">
+  <title>机器人感知与导航 · 个人简介</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">机器人导航</a>
+    <nav aria-label="主导航"><a href="index.html" aria-current="page">个人简介</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="focus"><div class="wrap profile">
+      <img class="avatar" src="assets/avatar.png" alt="圆形移动机器人插画" width="144" height="144">
+      <div class="bio"><h1 id="focus">机器人感知与智能导航</h1>
+        <p>我研究移动机器人怎样知道自己在哪里，以及下一步该往哪里走。我的工作从<strong>室内激光雷达定位</strong>出发，用墙、门和房间的连接关系描述空间。</p>
+        <p>在导航任务中，我把<a href="research.html#planning">语义地图交给语言模型</a>，让机器人读懂电梯停运这样的临时通知，或根据物品描述推断该先去哪个房间寻找。</p>
+        <p>在从事机器人研究之前，我做过自动驾驶车辆定位和汽车产品开发。</p>
+        <div class="bio-links"><a class="primary" href="research.html">研究论文</a><a href="experience.html">工作与教育经历</a></div>
+      </div>
+    </div></section>
+    <div class="wrap">
+      <section class="block" aria-labelledby="news"><h2 id="news">近期动态</h2>
+        <ol class="timeline">
+          <li class="event"><span class="year">2026</span><div><h3>开放词汇物体导航研究发表于 RA-L</h3><p>把物体常识与房间关系结合，用仿真和实机检验搜索策略。 <a href="research.html#search">研究简介</a></p></div></li>
+          <li class="event"><span class="year">2026.01</span><div><h3>完成德国访问研究</h3><p>交流期间研究了语义地图引导的目标搜索，并探索用扩散模型生成搜索路径。</p></div></li>
+          <li class="event"><span class="year">2025</span><div><h3>在 IROS 发表机器人导航研究</h3><p>让机器人在规划路线时同时考虑地图结构和环境中的临时信息。 <a href="research.html#planning">研究简介</a></p></div></li>
+        </ol>
+        <details><summary>更早的动态</summary><ol class="timeline">
+          <li class="event"><span class="year">2024</span><div><h3>在 ROBIO 发表路径规划研究</h3><p>考察语言模型能否读懂地图中房间与楼层之间的拓扑和层级关系。</p></div></li>
+          <li class="event"><span class="year">2023</span><div><h3>室内长期定位研究发表于 RA-L</h3><p>以墙面和门等稳定结构为参照，研究杂乱环境中的激光雷达定位。</p></div></li>
+        </ol></details>
+      </section>
+      <section class="block" aria-labelledby="selected"><div class="section-head"><h2 id="selected">代表工作</h2><a href="research.html">全部 7 篇论文</a></div>
+        <div class="works">
+        <article class="work"><img src="assets/search.webp" width="480" height="270" loading="lazy" alt="搜索起点、候选路线与目标房间示意"><div><span>开放词汇物体导航</span><h3 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h3><a class="work-note" href="research.html#search">中文简介</a></div></article>
+<article class="work"><img src="assets/planning.webp" width="480" height="270" loading="lazy" alt="楼层与通道的连接关系示意"><div><span>语言模型与路径规划</span><h3 lang="en"><a href="https://arxiv.org/abs/2409.08493">Intelligent LiDAR Navigation: Leveraging External Information and Semantic Maps with LLM as Copilot</a></h3><a class="work-note" href="research.html#planning">中文简介</a></div></article>
+<article class="work"><img src="assets/localize.webp" width="480" height="270" loading="lazy" alt="激光观测与室内平面结构匹配示意"><div><span>室内长期定位</span><h3 lang="en"><a href="https://arxiv.org/abs/2308.05593">Robust Lifelong Indoor LiDAR Localization using the Area Graph</a></h3><a class="work-note" href="research.html#localize">中文简介</a></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body>
+</html>
