@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · 机器人项目</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="projects.html" aria-current="page">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <section id="parcel" class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">机器人操作 · 2026.07–2026.11</p>
+      <h1 id="project-title">双臂灵巧手快递供包</h1>
+      <p class="project-deck">让机器人从人的示范中学习，<br>完成包裹翻面与双臂协作供料。</p>
+      <p class="lead">围绕真实供包场景，参与搭建遥操作采集、数据处理、策略训练、真机部署与人工纠正链路。系统同时支持单脑控制与左右脑协作，处理包裹姿态变化、动作块衔接以及示范数据和实际执行的一致性。</p>
+      <div class="project-links"><a class="primary" href="#demos">观看演示</a><a href="#pipeline">系统设计</a><a href="#results">阶段成果</a></div>
+      <figure class="main-demo"><video controls playsinline preload="none" poster="assets/parcel/single-policy.jpg" aria-label="单脑翻包裹实机演示，45 秒原速节选"><source src="assets/parcel/single-policy.mp4" type="video/mp4">浏览器不支持视频，请<a href="assets/parcel/single-policy.mp4">下载观看</a>。</video><figcaption>单脑翻包裹实机演示。取自阶段汇报对应视频，原速节选 45 秒，无音轨。</figcaption></figure>
+    </section>
+    <section id="results" class="block" aria-labelledby="results-title"><h2 id="results-title">阶段成果</h2>
+      <dl class="metrics"><div><dt>单脑翻包裹</dt><dd>1300+ <span>件/小时</span></dd><p>团队阶段验收最高值</p></div><div><dt>双脑协作 + RECAP</dt><dd>4.5 <span>秒/件</span></dd><p>阶段演示记录</p></div><div><dt>双臂与双手</dt><dd>38 <span>维</span></dd><p>统一物理动作与状态表示</p></div></dl>
+      <p class="evidence-note">任务指标来自 2026 年 10 月工作汇报，分别对应单脑翻包裹与双脑协作场景；不将两组数据视为同条件对照。视频用于展示动作过程，不代表完整验收统计。</p>
+    </section>
+    <section id="pipeline" class="block" aria-labelledby="pipeline-title"><h2 id="pipeline-title">从示范到执行的数据链路</h2>
+      <ol class="pipeline"><li><strong>遥操作示范</strong><span>外骨骼、手套／手柄<br>双臂与灵巧手控制</span></li><li><strong>数据审阅</strong><span>三相机同步回放<br>裁剪、对齐、格式转换</span></li><li><strong>策略学习</strong><span>π0.5 / GR00T<br>任务适配与后训练</span></li><li><strong>真机执行</strong><span>TensorRT / RTC<br>实时动作调度</span></li><li><strong>人工纠正</strong><span>接管、审阅、回流<br>形成下一轮训练数据</span></li></ol>
+      <div class="technical-rows">
+        <article><h3>遥操作与实际执行一致</h3><div><p>连接外骨骼、Manus／手柄与双臂、双 XHand，统一 14 维机械臂和 24 维手部状态。以实际成功下发的指令记录 action，同步保存实测反馈、三路相机及时间戳。</p><p>通过暂停恢复状态机、运动限位和 Human / Policy 单一写入仲裁，管理示范、策略运行与人工接管。</p></div></article>
+        <article><h3>让数据可以审阅和复用</h3><div><p>DataProcess 提供头部与双腕视频同步回放、动作曲线检查、有效片段裁剪及 LeRobot v2.1 导出。处理控制段边界、相机几何与多频率数据对齐，并区分人工和自主执行片段。</p><p>保留数据来源与导出校验信息，支持增量数据集和后续策略训练。</p></div></article>
+        <article><h3>从训练权重到实时策略</h3><div><p>基于 RLinf 适配 ExpressSorting 数据与 π0.5 训练，覆盖 38 维关节手与二值手表示、归一化统计、SFT、TT-RTC 和 RECAP 相关流程。</p><p>RocketEngine 将模型推理与机器人控制解耦，统一 π0.5 / GR00T 的策略接口，接入 PyTorch / TensorRT 后端与 RTC 动作时间线。</p></div></article>
+        <article><h3>把失败转为纠正数据</h3><div><p>记录自主 rollout、标记失败片段，支持恢复到介入位置并采集新的人工纠正。按实际接管完成后的有效窗口筛选专家数据，避免把回放或过渡段当作示范。</p><p>在线强化学习在阶段汇报时仍处于基础设施搭建阶段，此处展示已实现的数据与部署流程。</p></div></article>
+      </div>
+    </section>
+    <section id="demos" class="block" aria-labelledby="demos-title"><h2 id="demos-title">更多实机演示</h2><div class="demo-grid">
+      <figure><video controls playsinline preload="none" poster="assets/parcel/dual-policy.jpg" aria-label="双脑协作供包演示，60 秒原速节选"><source src="assets/parcel/dual-policy.mp4" type="video/mp4">请<a href="assets/parcel/dual-policy.mp4">下载视频</a>。</video><figcaption><strong>双脑协作与 RECAP</strong><span>左右手分别参与供料与翻面；阶段汇报对应视频，原速节选 60 秒。</span></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="assets/parcel/early-turnover.jpg" aria-label="2026 年 8 月翻包裹演示"><source src="assets/parcel/early-turnover.mp4" type="video/mp4">请<a href="assets/parcel/early-turnover.mp4">下载视频</a>。</video><figcaption><strong>翻包裹任务演示</strong><span>2026 年 8 月素材，展示软包与纸箱操作过程，约 51 秒原速视频。</span></figcaption></figure>
+    </div></section>
+    <section class="block narrow"><h2>从导航到操作</h2><p>此前的研究用语义地图帮助机器人理解空间与任务。供包项目把关注点进一步推进到真实操作：如何采集可学习的数据，怎样将预测动作可靠地下发，以及如何通过人的纠正持续改进策略。</p><div class="resources"><a href="research.html">研究论文</a><a href="experience.html">工作与教育经历</a></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body>
+</html>
