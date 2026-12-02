@@ -20,19 +20,20 @@
       <a href="service.html">专利与学术服务</a></nav>
   </div></header>
   <main id="main" class="wrap inner project-page" tabindex="-1">
-    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html" aria-current="page">Mask 抓取</a><a href="projects.html">快递供包</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html" aria-current="page">前置仓抓取</a><a href="projects.html">快递供包</a><a href="tea.html">茶艺</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
     <section class="project-intro" aria-labelledby="project-title">
       <p class="eyebrow">前置仓操作 · 2026.11–至今 · 阶段进展</p>
       <h1 id="project-title">Mask 引导的目标抓取</h1>
       <p class="project-deck">从指定一个物体，<br>到让机器人在真实环境中抓起它。</p>
       <p class="lead">围绕前置仓的目标指定抓取，推进两条互补路线：利用 Agent 辅助重建仿真环境，采集数据并训练 DiT，再迁移到真机；在 π0.5 的三路 RGB 之外加入独立黑白 mask，让视觉语言动作模型接收明确的目标条件。</p>
-      <div class="project-links"><a class="primary" href="#demos">真机观测回放</a><a href="#dit">DiT / Real2Sim2Real</a><a href="#pi05">π0.5 / 四图输入</a></div>
+      <div class="project-links"><a class="primary" href="#warehouse-demo">前置仓现场演示</a><a href="#demos">DiT 观测回放</a><a href="#dit">DiT / Real2Sim2Real</a><a href="#pi05">π0.5 / 四图输入</a></div>
       <div class="route-grid">
         <a href="#dit"><span class="route-number">01 / DiT live</span><h2>仿真数据走向真机</h2><p>场景重建 → 物理采集 → 策略训练 → 真机迁移</p><span class="route-status">已完成两组训练与首轮真机试验</span></a>
         <a href="#pi05"><span class="route-number">02 / π0.5</span><h2>让 Mask 成为目标条件</h2><p>三路 RGB ＋ 独立黑白 mask → 指定目标抓取</p><span class="route-status">已实现基于 mask 的抓取</span></a>
       </div>
     </section>
 
+<section id="warehouse-demo" class="block" aria-labelledby="warehouse-title"><h2 id="warehouse-title">前置仓 VLA 实机演示</h2><div class="warehouse-feature"><figure class="portrait-demo"><video controls playsinline preload="none" poster="assets/shelf/warehouse-vla.jpg" aria-label="前置仓 VLA 实机场景完整录像"><source src="assets/shelf/warehouse-vla.mp4" type="video/mp4">请<a href="assets/shelf/warehouse-vla.mp4">下载视频</a>观看。</video><figcaption>qianzhicangvla.mp4：完整原速约 5 分 06 秒，无音轨。</figcaption></figure><div><h3>从货架到双臂操作</h3><p>现场录像展示机器人在货架前进行双臂抓取和物品操作，呈现真实前置仓环境中的任务过程。</p><p>下方分别介绍 Mask 目标条件、DiT 仿真数据训练和真机迁移的具体工作与阶段结果。</p></div></div></section>
     <section id="dit" class="block" aria-labelledby="dit-title">
       <p class="eyebrow">01 / DiT live</p><h2 id="dit-title">Agent 辅助 Real2Sim2Real</h2>
       <p>以真实机器人、相机观测和操作场景为参照，基于 RoboSimStudio 构建可执行的仿真环境。Agent 辅助完成场景搭建、实验运行与结果审阅，迭代外观、相机配置、接触模型及关节限位，再用经过验收的物理轨迹训练抓取策略。</p>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · G1 全身遥操作</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="project-index.html">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html">前置仓抓取</a><a href="projects.html">快递供包</a><a href="tea.html">茶艺</a><a href="g1-teleop.html" aria-current="page">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">全身遥操作 · 2026.08</p>
+      <h1 id="project-title">G1 × PICO × SONIC</h1>
+      <p class="project-deck">用身体和双手，<br>同时驱动一个仿真人形机器人。</p>
+      <p class="lead">基于 NVIDIA 全身控制框架，接入 PICO 五 Tracker 与 MANUS 双手套：身体骨架经 SONIC 驱动 G1，手部关键点独立映射到 Dex3 或双 Wuji 手，在同一个 MuJoCo 场景中完成联合遥操作验证。</p>
+      <div class="project-links"><a class="primary" href="#g1-demo">现场演示</a><a href="#g1-system">系统设计</a><a href="#g1-hands">双手适配</a></div>
+      <figure id="g1-demo" class="main-demo"><video controls playsinline preload="none" poster="assets/g1/pico-sonic.jpg" aria-label="PICO 和 SONIC 驱动 MuJoCo G1 的遥操现场录像"><source src="assets/g1/pico-sonic.mp4" type="video/mp4">请<a href="assets/g1/pico-sonic.mp4">下载视频</a>观看。</video><figcaption>操作者与屏幕上的 G1 仿真同场展示；原文件 G1yaocao.mp4，完整原速约 26 秒，无音轨。</figcaption></figure>
+    </section>
+    <section id="g1-system" class="block" aria-labelledby="g1-system-title"><h2 id="g1-system-title">身体与手指分路控制、同场执行</h2>
+      <ol class="pipeline"><li><strong>PICO 动捕</strong><span>双腕、双脚腕、腰部<br>五 Tracker</span></li><li><strong>身体输入</strong><span>XRoboToolkit<br>24×7 全身骨架</span></li><li><strong>SONIC 控制</strong><span>Python manager / ZMQ<br>G1 身体与双腕目标</span></li><li><strong>手套重定向</strong><span>MANUS 语义关键点<br>Dex3 / Wuji 适配</span></li><li><strong>联合仿真</strong><span>G1 与左右手<br>同一 MuJoCo 场景</span></li></ol>
+      <p>以 PICO Full-body 骨架的左右腕节点作为腕部目标，使用独立 MANUS bridge 提供左右手的 21 点语义骨架。通过终端状态机控制启动、暂停和执行，不依赖 PICO 手柄组合键。</p>
+      <p>联调中检查左右侧语义、身体与腕部跟随、握拳和张手方向，以及输入时间戳和真实姿态变化，排查“消息持续到达但姿态已冻结”的输入问题。</p>
+    </section>
+    <section id="g1-hands" class="block" aria-labelledby="g1-hands-title"><h2 id="g1-hands-title">兼容夹爪式手与多关节灵巧手</h2>
+      <div class="technical-rows"><article><h3>MANUS → Dex3</h3><div><p>将拇指—食指距离转换为 Dex3 开合目标；补充对指意图和开合滞回，减少噪声引起的反复切换。最终适配完整抓握的闭合目标。</p></div></article><article><h3>MANUS → 双 Wuji</h3><div><p>分别重定向左右手 21 点骨架，生成每只手 20 维关节目标，经独立通道进入 G1 MuJoCo 场景，避开 SONIC 原有的 Dex3 固定维度接口。</p></div></article><article><h3>输入异常处理</h3><div><p>对缺帧、过期、缺失单手和非法数据作检查；Dex3 输入失效时清除抓握意图并回到双手张开目标。状态机和两种手型映射均有回归验证记录。</p></div></article></div>
+      <p class="evidence-note">2026 年 8 月交接记录确认五 Tracker、双 MANUS 与双 Wuji 的联合 MuJoCo 验证。当前成果范围为仿真遥操作；真实 G1、真实 Wuji 手和长期无辅助独立平衡尚未在该记录中验证。</p>
+    </section>
+    <p class="project-next"><a href="retargeting.html">继续阅读：XHand / Pro 与跨本体动作重定向 →</a></p>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · 双臂灵巧手茶艺</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="project-index.html">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html">前置仓抓取</a><a href="projects.html">快递供包</a><a href="tea.html" aria-current="page">茶艺</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">长程操作学习 · 2026.10 阶段成果</p>
+      <h1 id="project-title">双臂灵巧手茶艺</h1>
+      <p class="project-deck">把连续的茶艺动作，<br>转化为可学习、可纠正的机器人任务。</p>
+      <p class="lead">参与茶艺长程操作的数据整理、策略部署与人工纠正闭环。围绕茶壶、壶盖和茶具的双手操作，结合高质量示范、DINOv3 视觉特征与实时动作调度，推进多步骤任务的连续执行。</p>
+      <div class="project-links"><a class="primary" href="#tea-demo">茶艺演示</a><a href="#learning">数据与学习</a><a href="#deployment">部署与纠正</a></div>
+      <figure id="tea-demo" class="main-demo"><video controls playsinline preload="none" poster="assets/tea/tea-policy.jpg" aria-label="双臂灵巧手茶艺阶段演示"><source src="assets/tea/tea-policy.mp4" type="video/mp4">请<a href="assets/tea/tea-policy.mp4">下载视频</a>观看。</video><figcaption>阶段汇报中的茶艺演示，完整原速约 45 秒，无音轨。展示已完成的部分流程。</figcaption></figure>
+    </section>
+    <section id="learning" class="block" aria-labelledby="learning-title"><h2 id="learning-title">从长序列示范到策略学习</h2>
+      <dl class="metrics"><div><dt>团队人工示范库</dt><dd>1,732 <span>条</span></dd><p>3,539,031 帧，约 49.15 小时</p></div><div><dt>阶段训练子集</dt><dd>200 <span>条</span></dd><p>筛选高质量示范用于训练</p></div><div><dt>已上传纠正片段</dt><dd>146 <span>段</span></dd><p>另有 126 段自主执行片段</p></div></dl>
+      <p>沿用 PyTorch 训练框架，引入预训练 DINOv3 ViT-S/16 视觉特征分支。冻结视觉编码器，训练特征投影、融合部分及其他可训练参数，把视觉表征接入操作策略。</p>
+      <p class="evidence-note">数据规模来自 2026 年 10 月 20 日团队汇报；累计数据量与本轮实际训练子集分别列出。该阶段已能完成约一半茶艺流程，后半段稳定性仍需提升。</p>
+    </section>
+    <section id="deployment" class="block" aria-labelledby="deployment-title"><h2 id="deployment-title">连接推理部署与人工纠正</h2>
+      <div class="technical-rows"><article><h3>模型进入实时执行链路</h3><div><p>完成 RocketEngine 接入与 TensorRT engine 构建，进行权重校验、PyTorch / TensorRT 数值对照、确定性检查和 RTC 离线测试。</p><p>阶段报告记录的平均推理耗时分别约为 217 ms 和 203 ms，用于核对当次部署配置，不据此推算全流程操作速度。</p></div></article><article><h3>让纠正数据可审阅、可回流</h3><div><p>完善 DAgger 批量审阅、人工纠正与自主片段分开导出及上传。仅把整条 episode 无人工接管的自主数据纳入自主训练候选，保留数据来源和控制段边界。</p></div></article></div>
+      <figure class="main-demo"><video controls playsinline preload="none" poster="assets/tea/tea-dagger.jpg" aria-label="茶艺 DAgger episode 记录"><source src="assets/tea/tea-dagger.mp4" type="video/mp4">请<a href="assets/tea/tea-dagger.mp4">下载视频</a>观看。</video><figcaption>报告中的 DAgger episode 记录，完整原速约 61 秒，无音轨。用于展示执行过程，不将人工纠正片段等同于全程自主完成。</figcaption></figure>
+    </section>
+    <p class="project-next"><a href="g1-teleop.html">继续阅读：G1 的 PICO＋SONIC 全身遥操 →</a></p>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body></html>
