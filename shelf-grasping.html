@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · Mask 引导抓取</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="projects.html">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <div class="project-switcher" aria-label="机器人项目"><a href="shelf-grasping.html" aria-current="page">前置仓 Mask 引导抓取</a><a href="projects.html#parcel">双臂快递供包</a></div>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">前置仓操作 · 2026.11–至今 · 阶段进展</p>
+      <h1 id="project-title">Mask 引导的目标抓取</h1>
+      <p class="project-deck">从指定一个物体，<br>到让机器人在真实环境中抓起它。</p>
+      <p class="lead">围绕前置仓的目标指定抓取，推进两条互补路线：利用 Agent 辅助重建仿真环境，采集数据并训练 DiT，再迁移到真机；在 π0.5 的三路 RGB 之外加入独立黑白 mask，让视觉语言动作模型接收明确的目标条件。</p>
+      <div class="project-links"><a class="primary" href="#demos">真机观测回放</a><a href="#dit">DiT / Real2Sim2Real</a><a href="#pi05">π0.5 / 四图输入</a></div>
+      <div class="route-grid">
+        <a href="#dit"><span class="route-number">01 / DiT live</span><h2>仿真数据走向真机</h2><p>场景重建 → 物理采集 → 策略训练 → 真机迁移</p><span class="route-status">已完成两组训练与首轮真机试验</span></a>
+        <a href="#pi05"><span class="route-number">02 / π0.5</span><h2>让 Mask 成为目标条件</h2><p>三路 RGB ＋ 独立黑白 mask → 指定目标抓取</p><span class="route-status">已实现基于 mask 的抓取</span></a>
+      </div>
+    </section>
+
+    <section id="dit" class="block" aria-labelledby="dit-title">
+      <p class="eyebrow">01 / DiT live</p><h2 id="dit-title">Agent 辅助 Real2Sim2Real</h2>
+      <p>以真实机器人、相机观测和操作场景为参照，基于 RoboSimStudio 构建可执行的仿真环境。Agent 辅助完成场景搭建、实验运行与结果审阅，迭代外观、相机配置、接触模型及关节限位，再用经过验收的物理轨迹训练抓取策略。</p>
+      <ol class="pipeline"><li><strong>重建环境</strong><span>机器人、相机与目标物<br>对齐真实场景</span></li><li><strong>迭代仿真</strong><span>几何、外观与光照<br>接触和控制约束</span></li><li><strong>采集与验收</strong><span>多目标、多初始姿态<br>物理结果与标注核查</span></li><li><strong>训练 DiT</strong><span>纯仿真与混合数据<br>分别训练和验证</span></li><li><strong>迁移真机</strong><span>Thor 部署、闭环执行<br>观测与现场结果复核</span></li></ol>
+      <div class="feature-grid sim-feature">
+        <figure><video controls playsinline preload="none" poster="assets/shelf/sim-data.jpg" aria-label="仿真示教数据采集，原速约九秒"><source src="assets/shelf/sim-data.mp4" type="video/mp4">请<a href="assets/shelf/sim-data.mp4">下载视频</a>观看。</video><figcaption>仿真示教采集示例：头部视角与目标矩形标注，原速 8.83 秒。展示物理采集过程，不作为学习策略的成功率评测。</figcaption></figure>
+        <div><h3>让仿真产出的数据可用于训练</h3><p>围绕左、中、右三个目标，改变初始关节姿态、动作时长和接近路径；结合真实图像调整多相机光照与外观。</p><p>在采集后检查物理抓取、关节限位、动作标签及目标跟踪，再检查训练与验证数据的布局、重置条件和完全重复轨迹。原计划的 100 条训练采集中，97 条通过验收，3 条失败记录保留。</p></div>
+      </div>
+    </section>
+
+    <section id="results" class="block" aria-labelledby="results-title">
+      <h2 id="results-title">完成了什么</h2>
+      <dl class="metrics"><div><dt>仿真训练 / 验证</dt><dd>97 <span>/ 9 条</span></dd><p>训练 27,540 帧，验证 2,556 帧</p></div><div><dt>两组 DiT 训练</dt><dd>300 <span>轮 / 组</span></dd><p>每组 43,200 次更新；真机使用第 250 轮</p></div><div><dt>真机试验</dt><dd>36 <span>局</span></dd><p>混合与纯仿真模型各 18 局</p></div></dl>
+      <div class="result-table-wrap"><table class="result-table"><caption>2026 年 12 月 2 日阶段结果</caption><thead><tr><th scope="col">路线</th><th scope="col">训练数据</th><th scope="col">已确认的真机进展</th></tr></thead><tbody>
+        <tr><th scope="row">纯仿真 DiT</th><td>97 条仿真示教</td><td>18 局中有 2 局图像可见目标持起；其中 1 局随后侧倒，另 1 局末帧仍可见持起。</td></tr>
+        <tr><th scope="row">混合数据 DiT</th><td>97 条仿真＋23 条真机示教</td><td>左目标 6 局现场确认成功 4 局；中、右目标分别有 4/6 和 3/6 局图像可见持起。</td></tr>
+      </tbody></table></div>
+      <p class="evidence-note">现场成功与图像可见持起是不同口径。视频来自预测前采样的稀疏观测，无法核验完整末段抓稳；不同模型的布局和执行预算未配对，因此不据此计算加入仿真数据的因果增益，也不将局部结果作为整体成功率。当前成果是完成数据、训练、部署与真机验证链路，并观察到目标持起。</p>
+      <details><summary>训练与部署设置</summary><p>两组使用相同 DiT 结构，冻结 DINO，其余参数随机初始化；训练种子为 42，各自只用训练集拟合归一化参数。输入为三相机图像、独立目标 mask 与 38 维状态；输出 64 步动作，每轮执行前 32 步。真机采用 Thor、BF16、DDIM 16 步及第 250 轮权重。</p><p>仿真训练使用 Cutie 矩形跟踪标注；本轮真机试验使用保留的 NanoTrack 入口，两者差异仍需在后续实验中核查。</p></details>
+    </section>
+
+    <section id="demos" class="block" aria-labelledby="demos-title">
+      <h2 id="demos-title">真机观测回放</h2><p class="evidence-note demo-note">以下保留原采集时间间隔，以停帧方式连接稀疏观测，不是连续录像。紫色叠加用于显示跟踪目标。</p>
+      <div class="demo-grid"><figure><video controls playsinline preload="none" poster="assets/shelf/mixed-real.jpg" aria-label="混合训练 DiT 左目标第一局稀疏真机观测回放"><source src="assets/shelf/mixed-real.mp4" type="video/mp4">请<a href="assets/shelf/mixed-real.mp4">下载视频</a>观看。</video><figcaption><strong>混合数据 DiT · 左目标第 01 局</strong><span>97 条仿真＋23 条真机训练；现场确认成功，图像可见目标持起。6.30 秒观测回放。</span></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="assets/shelf/sim-only-real.jpg" aria-label="纯仿真训练 DiT 第十八局稀疏真机观测回放"><source src="assets/shelf/sim-only-real.mp4" type="video/mp4">请<a href="assets/shelf/sim-only-real.mp4">下载视频</a>观看。</video><figcaption><strong>纯仿真训练 DiT · 第 18 局</strong><span>仅使用 97 条仿真训练轨迹；末帧可见目标持起。9.23 秒观测回放，不能据此确认完整抓稳时长。</span></figcaption></figure></div>
+    </section>
+
+    <section id="pi05" class="block" aria-labelledby="pi05-title">
+      <p class="eyebrow">02 / π0.5</p><h2 id="pi05-title">三路 RGB，加一张黑白 Mask</h2>
+      <p>保留头部和双腕相机的 RGB 观测，将目标的黑白 mask 作为独立的第四张图像输入 π0.5。通过目标区域为策略提供抓取条件，已实现基于 mask 指定目标的抓取。</p>
+      <figure class="input-diagram"><div class="input-images"><div><span class="input-icon rgb">RGB</span><strong>头部相机</strong></div><div><span class="input-icon rgb">RGB</span><strong>左腕相机</strong></div><div><span class="input-icon rgb">RGB</span><strong>右腕相机</strong></div><div><span class="input-icon binary" aria-hidden="true"><i></i></span><strong>目标 Mask</strong></div></div><div class="model-flow"><span>四张图像 ＋ 机器人状态</span><span class="flow-arrow" aria-hidden="true">→</span><strong>π0.5</strong><span class="flow-arrow" aria-hidden="true">→</span><span>目标条件动作序列</span></div><figcaption>输入结构示意。第四张图为黑白二值目标图；页面上的彩色叠加仅用于可视化。</figcaption></figure>
+      <div class="technical-rows"><article><h3>从框选到持续跟踪</h3><div><p>通过头部图像上的人工框选指定目标，以 SAM3 获得首帧分割，随后使用 Cutie 跟踪，为后续观测生成目标 mask。</p></div></article><article><h3>保持目标与观测一致</h3><div><p>保留 mask 对应的帧标识，将 mask 与同一头部图像配对；双腕图像按时间戳选择邻近帧。对过期或失配观测进行检查，避免将目标条件与另一时刻的场景混用。</p></div></article></div>
+      <!-- PI05_VIDEO: place pi05-grasp.mp4 in assets/shelf and rebuild to add the user's later recording. -->
+      <!-- PI05_DEMO -->
+    </section>
+    <p class="project-next"><a href="projects.html#parcel">继续阅读：双臂灵巧手快递供包 →</a></p>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body>
+</html>

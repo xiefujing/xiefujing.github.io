@@ -25,13 +25,13 @@
       <div class="bio"><h1 id="focus">具身智能与机器人导航</h1>
         <p>我关注机器人如何理解环境，并在真实世界中完成任务。研究从<strong>室内激光雷达定位与语义导航</strong>出发，延伸到<strong>双臂操作、视觉语言动作模型与真机数据闭环</strong>。</p>
         <p>在导航任务中，我把<a href="research.html#planning">语义地图交给语言模型</a>，让机器人读懂电梯停运这样的临时通知，或根据物品描述推断该先去哪个房间寻找。</p>
-        <p>近期参与快递供包项目，把遥操作采集、策略训练、实时推理与人工纠正连接起来，让双臂机器人完成包裹翻面与协作供料。</p>
-        <div class="bio-links"><a class="primary" href="projects.html#parcel">供包项目与视频</a><a href="research.html">研究论文</a><a href="experience.html">工作与教育经历</a></div>
+        <p>近期围绕快递供包和前置仓抓取开展机器人学习：连接遥操作、策略训练与实时执行，并探索 Agent 辅助 Real2Sim2Real 和 Mask 引导的目标抓取。</p>
+        <div class="bio-links"><a class="primary" href="shelf-grasping.html">Mask 引导抓取</a><a href="projects.html#parcel">快递供包</a><a href="research.html">研究论文</a><a href="experience.html">工作与教育经历</a></div>
       </div>
     </div></section>
     <div class="wrap">
       <section class="block" aria-labelledby="news"><h2 id="news">近期动态</h2>
-        <ol class="timeline">
+        <ol class="timeline"><li class="event"><span class="year">2026.12</span><div><h3>前置仓抓取：从重建仿真到真机试验</h3><p>完成 97 条仿真训练轨迹与 9 条验证轨迹的验收，训练纯仿真及仿真＋真实数据两组 DiT，推进真机迁移；另开展 π0.5 四图输入的 Mask 引导抓取。 <a href="shelf-grasping.html">阶段成果与视频</a></p></div></li>
           <li class="event"><span class="year">2026.11</span><div><h3>快递供包：从遥操作到策略执行</h3><p>2026.07–2026.11 参与双臂灵巧手供包项目，搭建采集、处理、训练与部署链路。 <a href="projects.html#parcel">项目详情与实机演示</a></p></div></li>
           <li class="event"><span class="year">2026</span><div><h3>开放词汇物体导航研究发表于 RA-L</h3><p>把物体常识与房间关系结合，用仿真和实机检验搜索策略。 <a href="research.html#search">研究简介</a></p></div></li>
           <li class="event"><span class="year">2026.01</span><div><h3>完成德国访问研究</h3><p>交流期间研究了语义地图引导的目标搜索，并探索用扩散模型生成搜索路径。</p></div></li>
@@ -43,6 +43,11 @@
         </ol></details>
       </section>
 
+<section class="block project-feature" aria-labelledby="shelf-feature">
+      <div class="section-head"><h2 id="shelf-feature">前置仓目标抓取</h2><a href="shelf-grasping.html">查看项目</a></div>
+      <div class="feature-grid"><a class="feature-image" href="shelf-grasping.html#demos"><img src="assets/shelf/mixed-real.jpg" width="960" height="540" alt="DiT 控制灵巧手抓取 mask 指定的易拉罐" loading="lazy"><span>真机观测回放</span></a>
+      <div><p class="eyebrow">DiT live · Real2Sim2Real · π0.5</p><h3>指定目标，<br>让抓取策略走向真机</h3><p>利用 Agent 辅助重建和迭代仿真环境，采集物理有效的示教数据，训练 DiT 并迁移至真机；以独立黑白 mask 为 π0.5 增加目标条件。</p><p class="feature-result"><strong>97 条仿真训练轨迹</strong><br><span>另有 9 条验证轨迹；两组 DiT 已进入真机试验</span></p><a href="shelf-grasping.html#dit">了解仿真到真机流程</a></div></div>
+    </section>
       <section class="block project-feature" aria-labelledby="parcel-feature">
         <div class="section-head"><h2 id="parcel-feature">机器人操作实践</h2><a href="projects.html#parcel">查看完整项目</a></div>
         <div class="feature-grid">
