@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · 灵巧手与重定向</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="project-index.html">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html">Mask 抓取</a><a href="projects.html">快递供包</a><a href="retargeting.html" aria-current="page">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">遥操作与跨本体控制 · 2026.07–2026.08</p>
+      <h1 id="project-title">灵巧手与动作重定向</h1>
+      <p class="project-deck">从人的手部动作，<br>到不同机器人上的可执行控制。</p>
+      <p class="lead">围绕 MANUS 手套、原版 XHand、XHand Pro 与 UMI 夹爪，开展输入语义转换、运动学重定向、约束处理和控制部署。将 Pro 右手接入 USB 真机遥操作，并在 MuJoCo 中验证两指夹爪到机械臂＋灵巧手的跨本体抓取。</p>
+      <div class="project-links"><a class="primary" href="#umi">UMI 抓取演示</a><a href="#pro">XHand Pro 遥操作</a><a href="#wuji">Wuji 适配</a></div>
+      <div class="route-grid"><a href="#pro"><span class="route-number">01 / 人手 → 灵巧手</span><h2>MANUS → XHand Pro</h2><p>25 个输入节点 → MANO 21 点 → 21 维关节控制</p><span class="route-status">Pro 右手 USB 真机链路已打通</span></a><a href="#umi"><span class="route-number">02 / 夹爪 → 臂手组合</span><h2>UMI → 天机臂＋XHand</h2><p>双指尖约束、抓取轴、开度手势与腕部视角对齐</p><span class="route-status">已完成单场景动力学抓取验证</span></a></div>
+    </section>
+    <section id="pro" class="block" aria-labelledby="pro-title"><p class="eyebrow">01 / MANUS → XHand / XHand Pro</p><h2 id="pro-title">从关键点到真机关节控制</h2>
+      <div class="feature-grid pro-feature"><figure><img class="project-image" src="assets/retarget/pro-model.png" width="1240" height="1240" alt="XHand Pro 右手模型的张手、外展、半屈曲与握拳检查" loading="lazy"><figcaption>XHand Pro 右手模型与关节姿态检查图，来自 MuJoCo 预览。</figcaption></figure><div><h3>复用 DexPilot，适配新的手部结构</h3><p>根据消息的左右手语义选择 MANUS 右手，把原始 25 节点转换为 MANO 21 个关键点。复用原版 XHand 的 DexPilot 向量目标，适配 Pro 的 21 DoF 模型、关节顺序及限位。</p><p>加入张手先验、手掌关节正则和末端指节屈曲约束，结合自碰撞软损失与输出路径检查处理相邻手指的冲突。</p><p>上位 ROS／重定向进程与厂商 SDK 硬件进程通过本机 socket 分离，统一逐关节限速、反馈检查、回零和异常释放流程。</p></div></div>
+      <ol class="pipeline"><li><strong>手套输入</strong><span>MANUS 语义节点<br>左右手判定</span></li><li><strong>关键点转换</strong><span>MANO 21×3<br>坐标与尺度适配</span></li><li><strong>运动学求解</strong><span>DexPilot＋姿态正则<br>限位与自碰撞处理</span></li><li><strong>命令监督</strong><span>路径检查、逐关节限速<br>数据时效与反馈检查</span></li><li><strong>真机执行</strong><span>21 维目标关节角<br>USB / RS485 SDK</span></li></ol>
+      <details class="gesture-details"><summary>查看 MANUS、原版 XHand 与 Pro 的合成手势对照</summary><a href="assets/retarget/gesture-comparison.png"><img class="project-image" src="assets/retarget/gesture-comparison.png" alt="多组合成手势下 MANUS 骨架、原版 XHand 和 Pro 的运动学对照" loading="lazy"></a><p class="evidence-note">早期合成姿态对照图，展示模型和映射调试；不作为真机跟踪精度或抓取性能评测。</p></details>
+      <p class="evidence-note">当前真机主路径是非 Direct DexPilot，支持 Pro 右手；Direct 角度映射保留为独立仿真对照。运动学 Viewer 不模拟电机跟踪和接触动力学，自碰撞检查也不覆盖外部环境碰撞。</p>
+    </section>
+    <section id="umi" class="block" aria-labelledby="umi-title"><p class="eyebrow">02 / UMI → 天机臂＋原版 XHand</p><h2 id="umi-title">把夹爪动作迁移到臂手组合</h2>
+      <p>Panda＋UMI 以 7 维机械臂关节角和夹爪开度作为输入，通过正运动学得到两个夹取点和接近方向。将开度映射为 XHand 手势，再用 Mink 求解天机臂的双指尖位置与抓取轴约束，生成 7 维手臂＋12 维手部控制。</p>
+      <figure class="main-demo"><video controls playsinline preload="none" poster="assets/retarget/umi-grasp.jpg" aria-label="UMI 到天机臂和 XHand 的斜向抓取仿真演示"><source src="assets/retarget/umi-grasp.mp4" type="video/mp4">请<a href="assets/retarget/umi-grasp.mp4">下载视频</a>观看。</video><figcaption>原仓库斜向长方体抓取演示。上方为第三人称视角，下方为 source / target 腕部视角；MuJoCo 仿真录屏，原速。</figcaption></figure>
+      <div class="technical-rows"><article><h3>保留抓取几何</h3><div><p>采用 UMI 左 pad→XHand 拇指、右 pad→中指的交换映射，并施加 20 mm 接近方向偏置。以源抓取轴约束目标接近方向，用上一帧解初始化下一帧 IK，减少分支跳变。</p></div></article><article><h3>同步腕部观察</h3><div><p>标定 UMI 与 XHand 的 D405 安装外参，使指定标定帧的 camera-to-box 关系一致；安装外参随后保持固定。进入闭合与物理接触后，两侧物体运动可能不同，不再要求逐像素相同。</p></div></article></div>
+      <div class="result-table-wrap"><table class="result-table"><caption>单场景 MuJoCo 抓取记录</caption><thead><tr><th scope="col">验证项</th><th scope="col">记录值</th><th scope="col">条件与含义</th></tr></thead><tbody><tr><th scope="row">最大双指尖误差</th><td>0.109 mm</td><td>重定向轨迹的运动学目标残差。</td></tr><tr><th scope="row">目标侧最终抬升</th><td>143.8 mm</td><td>300×40×80 mm、0.30 kg 自由长方体。</td></tr><tr><th scope="row">动力学结果</th><td>Source / target 均通过</td><td>接触步数＞100，最大抬升＞80 mm，最终抬升＞50 mm。</td></tr></tbody></table></div>
+      <p class="evidence-note">该配置启用 contact hold（接触后保持夹爪开度），物体没有 weld 或吸附。这是特定布局、安装外参与参数下的仿真验证；不表示真机毫米级精度，也不代表跨场景成功率。</p>
+      <figure class="main-demo"><video controls playsinline preload="none" poster="assets/retarget/d405-view.jpg" aria-label="UMI 与 XHand 的 D405 腕部视角对照仿真"><source src="assets/retarget/d405-view.mp4" type="video/mp4">请<a href="assets/retarget/d405-view.mp4">下载视频</a>观看。</video><figcaption>D405 腕部视角对照录屏：source 与 target 同步显示抓取过程，MuJoCo 仿真，原速。</figcaption></figure>
+    </section>
+    <section id="wuji" class="block" aria-labelledby="wuji-title"><p class="eyebrow">03 / MANUS → Wuji</p><h2 id="wuji-title">用语义关节映射适配另一种灵巧手</h2><p>以手指链和关节类型识别 MANUS 节点，避免固定 node ID 在不同手套和 SDK 版本下映射错位。将输入转换为 MediaPipe 21 点，再接入 Wuji IK 与 20 DoF 左手模型。</p><p>加入从当前姿态到实时目标的一次性 3 秒五次平滑过渡，完成 Docker 部署路径、语义映射与启动过渡测试，以及 MuJoCo 实时预览。归档文档中的首次真机受控上电验证仍待完成。</p></section>
+    <p class="project-next"><a href="projects.html#parcel">继续阅读：双臂灵巧手快递供包 →</a></p>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body></html>

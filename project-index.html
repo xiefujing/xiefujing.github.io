@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · 机器人项目</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="project-index.html" aria-current="page">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <p class="eyebrow">感知、学习与真机系统</p><h1>机器人项目</h1><p class="lead">从场景地图与目标定位，到遥操作数据、跨本体动作和策略部署。</p>
+    <div class="project-cards all-projects">
+      <a class="project-card" href="shelf-grasping.html"><img src="assets/shelf/mixed-real.jpg" width="960" height="540" alt="Mask 指定目标的 DiT 真机抓取观测" loading="lazy"><div><p class="eyebrow">2026.11–至今 · DiT / π0.5</p><h2>前置仓 Mask 引导抓取</h2><p>Agent 辅助仿真重建、数据采集与 DiT 训练迁移，以及 π0.5 四图输入的目标条件抓取。</p><span>查看流程、阶段结果与真机回放 →</span></div></a>
+      <a class="project-card" href="projects.html#parcel"><img src="assets/parcel/single-policy.jpg" width="960" height="540" alt="双臂灵巧手快递包裹翻面" loading="lazy"><div><p class="eyebrow">2026.07–2026.11 · VLA / RTC</p><h2>双臂灵巧手快递供包</h2><p>连接遥操作、数据审阅、策略训练、实时执行与人工纠正的数据闭环。</p><span>查看系统设计与实机演示 →</span></div></a>
+      <a class="project-card" href="retargeting.html"><img src="assets/retarget/umi-grasp.jpg" width="1280" height="712" alt="UMI 到天机臂 XHand 的仿真动作重定向" loading="lazy"><div><p class="eyebrow">2026.07–2026.08 · MANUS / XHand / UMI</p><h2>灵巧手与动作重定向</h2><p>Pro 右手 USB 遥操作、UMI→臂手组合的动力学抓取，以及多种灵巧手的输入适配。</p><span>查看控制链路与仿真演示 →</span></div></a>
+      <a class="project-card" href="scenegraph.html"><img src="assets/scenegraph/map-demo.jpg" width="1280" height="768" alt="货架二维码场景图和三维点云" loading="lazy"><div><p class="eyebrow">2026.06–2026.08 · QR / AprilTag / ICP</p><h2>货架 Scene Graph</h2><p>融合鱼眼观测与 SLAM 轨迹建立标记位姿地图，对齐机器人 map 并提供 ID 查询。</p><span>查看三维地图与定位示例 →</span></div></a>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body></html>

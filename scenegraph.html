@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
+  <title>具身智能与机器人导航 · 货架 Scene Graph</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">具身智能与导航</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="project-index.html">机器人项目</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">专利与学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page" tabindex="-1">
+    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html">Mask 抓取</a><a href="projects.html">快递供包</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html" aria-current="page">Scene Graph</a></div>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">环境感知与定位 · 2026.06–2026.08</p>
+      <h1 id="project-title">货架 Scene Graph</h1>
+      <p class="project-deck">让货架上的标记，<br>成为机器人可以查询的三维位置。</p>
+      <p class="lead">结合鱼眼图像、SLAM 轨迹和彩色点云，检测二维码与 AprilTag、估计三维位姿，并将多帧观测组织为统一场景图。经点云配准对齐机器人地图后，可按二维码 ID 查询目标在机器人 map 坐标系中的位置与朝向。</p>
+      <div class="project-links"><a class="primary" href="#map-demo">查看三维地图</a><a href="#pipeline">建图流程</a><a href="#localization">相机定位</a></div>
+      <figure id="map-demo" class="main-demo"><video controls playsinline preload="none" poster="assets/scenegraph/map-demo.jpg" aria-label="货架 Scene Graph 三维点云与二维码位姿演示"><source src="assets/scenegraph/map-demo.mp4" type="video/mp4">请<a href="assets/scenegraph/map-demo.mp4">下载视频</a>观看。</video><figcaption>北京货架场景的 Rerun 地图录屏：点云、二维码节点及方向。原速节选，保留三维视图区域。</figcaption></figure>
+    </section>
+    <section class="block" aria-labelledby="map-results"><h2 id="map-results">从标记观测到结构化地图</h2>
+      <dl class="metrics"><div><dt>北京场景输出</dt><dd>200 <span>个 QR 节点</span></dd><p>按二维码 ID 汇总观测</p></div><div><dt>相机轨迹</dt><dd>785 <span>个位姿</span></dd><p>与标记节点共同存储</p></div><div><dt>机器人地图对齐</dt><dd>6 <span>DoF ICP</span></dd><p>得到场景图到 map 的变换</p></div></dl>
+      <p class="evidence-note">数量来自 0709 北京场景的最终 JSON。该示例为 QR 地图；管线同时支持 AprilTag。当前输出包含标记位姿、观测来源与相机轨迹，节点间关系边尚未生成。</p>
+    </section>
+    <section id="pipeline" class="block" aria-labelledby="pipeline-title"><h2 id="pipeline-title">建图与查询流程</h2>
+      <ol class="pipeline"><li><strong>标定与输入</strong><span>鱼眼图像、轨迹、点云<br>检查内外参与投影</span></li><li><strong>检测与估姿</strong><span>QR / AprilTag 检测<br>鱼眼 PnP 与角点定向</span></li><li><strong>多观测筛选</strong><span>面积、视角、重投影误差<br>按标记 ID 聚合</span></li><li><strong>地图配准</strong><span>人工初值＋6DoF ICP<br>求取坐标系变换</span></li><li><strong>位姿查询</strong><span>QR ID → map 位姿<br>可视化与接口校验</span></li></ol>
+      <div class="technical-rows"><article><h3>统一鱼眼观测与世界坐标</h3><div><p>在多项式鱼眼模型下归一化角点，利用 PnP 估计标记相对相机的位姿，再通过相机外参和 SLAM 轨迹变换到世界坐标。使用点云重投影自检，排查标定和坐标约定错误。</p></div></article><article><h3>保留观测依据</h3><div><p>二维码按解码字符串聚合，AprilTag 按 tag ID 聚合。综合观测面积、视角和重投影误差评分，为节点选择代表位姿，同时保留观测次数、来源帧与聚合结果。</p></div></article><article><h3>连接机器人定位地图</h3><div><p>将场景点云与机器人 map 点云配准，得到固定的场景到地图变换。查询接口把 QR ID 对应的场景位姿转换为 map 系位置和四元数，并提供 Rerun 叠加检查。</p><p>地图或配准变换更新后，需要同步更新查询输入；ICP 收敛依赖初值与点云重叠。</p></div></article></div>
+    </section>
+    <section id="localization" class="block" aria-labelledby="localization-title"><h2 id="localization-title">用已建 QR 地图反求相机位姿</h2>
+      <div class="feature-grid scene-localization"><figure><a href="assets/scenegraph/qr-localization.png"><img class="project-image" src="assets/scenegraph/qr-localization.png" width="1600" height="1296" alt="鱼眼货架图像中两个二维码的角点检测与地图重投影" loading="lazy"></a><figcaption>单帧定位重投影示例：绿色为检测角点，紫色为地图角点投影。图中误差相对同一建图轨迹计算，仅表示该帧结果。</figcaption></figure><div><h3>分析多码约束与平面 PnP 歧义</h3><p>用 QR ID 建立图像角点与地图三维角点的对应，分别求解单码、多码相机位姿，并对比轨迹参考位姿和重投影。</p><p>分析单个平面标记的 IPPE 双解，以及额外角点误差、鱼眼边缘畸变对多码定位的影响。多码约束在部分帧上有帮助，也可能因观测不一致变差。</p><p class="evidence-note">当前评估使用建图轨迹作为参考，不将这些误差表述为独立测试集上的定位精度。</p></div></div>
+    </section>
+    <p class="project-next"><a href="retargeting.html">继续阅读：灵巧手遥操作与动作重定向 →</a></p>
+  </main>
+  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+</body></html>

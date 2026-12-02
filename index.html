@@ -14,7 +14,7 @@
   <header class="topbar"><div class="wrap bar-inner">
     <a class="brand" href="index.html">具身智能与导航</a>
     <nav aria-label="主导航"><a href="index.html" aria-current="page">个人简介</a>
-      <a href="projects.html">机器人项目</a>
+      <a href="project-index.html">机器人项目</a>
       <a href="research.html">研究论文</a>
       <a href="experience.html">个人经历</a>
       <a href="service.html">专利与学术服务</a></nav>
@@ -26,7 +26,7 @@
         <p>我关注机器人如何理解环境，并在真实世界中完成任务。研究从<strong>室内激光雷达定位与语义导航</strong>出发，延伸到<strong>双臂操作、视觉语言动作模型与真机数据闭环</strong>。</p>
         <p>在导航任务中，我把<a href="research.html#planning">语义地图交给语言模型</a>，让机器人读懂电梯停运这样的临时通知，或根据物品描述推断该先去哪个房间寻找。</p>
         <p>近期围绕快递供包和前置仓抓取开展机器人学习：连接遥操作、策略训练与实时执行，并探索 Agent 辅助 Real2Sim2Real 和 Mask 引导的目标抓取。</p>
-        <div class="bio-links"><a class="primary" href="shelf-grasping.html">Mask 引导抓取</a><a href="projects.html#parcel">快递供包</a><a href="research.html">研究论文</a><a href="experience.html">工作与教育经历</a></div>
+        <div class="bio-links"><a class="primary" href="shelf-grasping.html">Mask 引导抓取</a><a href="projects.html#parcel">快递供包</a><a href="research.html">研究论文</a><a href="project-index.html">全部机器人项目</a><a href="experience.html">工作与教育经历</a></div>
       </div>
     </div></section>
     <div class="wrap">
@@ -55,6 +55,10 @@
           <div><p class="eyebrow">2026.07–2026.11 · 快递供包</p><h3>把示范数据转化为<br>真实机器人动作</h3><p>围绕包裹翻面和双臂协作，构建从遥操、数据审阅、策略学习到实时执行与纠正数据回流的完整链路。</p><p class="feature-result"><strong>1300+ 件/小时</strong><br><span>单脑翻包裹团队阶段验收最高值</span></p><a href="projects.html#pipeline">了解系统设计</a></div>
         </div>
       </section>
+<section class="block" aria-labelledby="more-projects"><div class="section-head"><h2 id="more-projects">感知地图与跨本体操作</h2><a href="project-index.html">全部项目</a></div><div class="project-cards">
+      <a class="project-card" href="retargeting.html"><img src="assets/retarget/umi-grasp.jpg" width="1280" height="712" alt="UMI 与天机臂 XHand 在 MuJoCo 中同步抓取长方体" loading="lazy"><div><p class="eyebrow">MANUS · XHand / Pro · UMI</p><h3>灵巧手遥操作与动作重定向</h3><p>从手套关键点到 21 自由度灵巧手控制，并将两指夹爪动作迁移到机械臂与灵巧手组合。</p></div></a>
+      <a class="project-card" href="scenegraph.html"><img src="assets/scenegraph/map-demo.jpg" width="1280" height="768" alt="货架点云中的二维码位置和坐标轴" loading="lazy"><div><p class="eyebrow">鱼眼图像 · SLAM · QR / AprilTag</p><h3>可按 ID 查询的货架场景图</h3><p>从多帧标记观测构建 3D 位姿地图，对齐机器人坐标系，连接环境感知与目标查询。</p></div></a>
+    </div></section>
       <section class="block" aria-labelledby="selected"><div class="section-head"><h2 id="selected">代表工作</h2><a href="research.html">全部 7 篇论文</a></div>
         <div class="works">
         <article class="work"><img src="assets/search.webp" width="480" height="270" loading="lazy" alt="搜索起点、候选路线与目标房间示意"><div><span>开放词汇物体导航</span><h3 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h3><a class="work-note" href="research.html#search">中文简介</a></div></article>
