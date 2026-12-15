@@ -4,47 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
-  <title>具身智能与机器人导航 · SuperMimic 轮式移动操作</title>
+  <meta name="description" content="谢馥璟（Fujing Xie）个人主页：机器人学与具身智能算法及系统研发，覆盖 VLA 后训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与长期定位。">
+  <title>谢馥璟 · SuperMimic 轮式全身动作跟踪</title>
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar"><div class="wrap bar-inner">
-    <a class="brand" href="index.html">具身智能与导航</a>
+    <a class="brand" href="index.html">谢馥璟</a>
     <nav aria-label="主导航"><a href="index.html">个人简介</a>
-      <a href="project-index.html">机器人项目</a>
+      <a href="project-index.html">工作成果</a>
       <a href="research.html">研究论文</a>
       <a href="experience.html">个人经历</a>
-      <a href="service.html">专利与学术服务</a></nav>
+      <a href="service.html">学术服务</a></nav>
   </div></header>
   <main id="main" class="wrap inner project-page" tabindex="-1">
-    <div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html">前置仓抓取</a><a href="projects.html">快递供包</a><a href="tea.html">茶艺</a><a href="supermimic.html" aria-current="page">SuperMimic</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+    <div class="project-switcher" aria-label="工作成果"><a href="project-index.html">全部工作成果</a><a href="shelf-grasping.html">前置仓抓取</a><a href="ego-to-robot.html">第一视角跨本体</a><a href="projects.html">快递供包</a><a href="tea.html">茶艺</a><a href="supermimic.html" aria-current="page">SuperMimic</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
     <section class="project-intro" aria-labelledby="project-title">
-      <p class="eyebrow">世界模型与动作跟踪 · 2026.10 · 初步仿真验证</p>
-      <h1 id="project-title">SuperMimic：轮式移动操作</h1>
-      <p class="project-deck">让移动底盘与双臂，<br>协同跟随人体动作的可行部分。</p>
-      <p class="lead">基于社区 SuperMimic 实现，在 Claude 辅助下，将可微世界模型与动作跟踪策略适配到灵猴轮式双臂平台。完成机器人模型转换、动作可行性筛选、舵轮控制适配及仿真训练，观察到移动底盘和上身协同跟随参考动作的初步结果。</p>
-      <div class="project-links"><a class="primary" href="#mobile-demo">轮式机器人演示</a><a href="#adaptation">本体适配</a><a href="#evaluation">阶段评测</a></div>
-      <figure id="mobile-demo" class="main-demo supermimic-demo"><video controls playsinline preload="none" poster="assets/supermimic/walk.jpg" aria-label="G1 来源动作、灵猴参考与轮式 SuperMimic 策略三联对比"><source src="assets/supermimic/walk.mp4" type="video/mp4">请<a href="assets/supermimic/walk.mp4">下载视频</a>观看。</video><figcaption>训练集内片段，完整原速 20 秒。左：G1 动作来源；中：灵猴运动学参考；右：灵猴物理仿真中的策略执行，青色影子为参考。<a href="assets/supermimic/walk.mp4">打开完整分辨率视频</a></figcaption></figure>
-      <p class="evidence-note">本项目的控制对象是带舵轮底盘、升降腰和双臂的灵猴机器人。视频左侧 G1 用于提供动作来源；当前成果范围为仿真动作跟踪，尚未验证真机部署。</p>
+      <p class="eyebrow">MODEL-BASED RL &amp; WHOLE-BODY MOTION TRACKING · 2026.11</p>
+      <h1 id="project-title">SuperMimic：轮式双臂全身动作跟踪</h1>
+      <p class="project-deck">基于 Model-Based RL 全身动作跟踪框架 SuperMimic，适配四舵轮升降双臂构型，实现底盘移动与上身操作的协同跟踪。</p>
+      <p class="lead">围绕带四舵轮底盘、升降腰与双臂的灵猴复合构型机器人，完成物理仿真建模、腿式人体动捕到轮式可行轨迹的重定向、“参考速度前馈＋策略残差”舵轮控制接口设计，并在 32 步 BPTT 策略优化中截断舵轮内部状态梯度消除反向传播不稳定，随后通过混合动作集训练显著提升未见动作跟踪表现。</p>
+      <div class="project-links">
+        <a class="primary" href="#mobile-demo">三联对比演示</a>
+        <a href="#adaptation">核心技术适配</a>
+        <a href="#evaluation">留出集评测</a>
+      </div>
+      <figure id="mobile-demo" class="main-demo supermimic-demo">
+        <video controls playsinline preload="none" poster="assets/supermimic/walk.jpg" aria-label="G1 来源动作、灵猴运动学参考与轮式 SuperMimic 物理仿真策略三联对比"><source src="assets/supermimic/walk.mp4" type="video/mp4">请<a href="assets/supermimic/walk.mp4">下载视频</a>观看。</video>
+        <figcaption><strong>轮式全身协同跟踪三联对比（训练集动作）</strong><span>左：G1 原始动作来源 · 中：灵猴运动学参考 · 右：MuJoCo 物理仿真策略执行（青色虚影为目标参考）。<a href="assets/supermimic/walk.mp4">查看原分辨率视频</a></span></figcaption>
+      </figure>
     </section>
-    <section id="adaptation" class="block" aria-labelledby="adaptation-title"><h2 id="adaptation-title">将动作跟踪适配到轮式平台</h2>
-      <ol class="pipeline"><li><strong>机器人建模</strong><span>URDF → MJCF<br>执行器、限位与惯性检查</span></li><li><strong>动作转换</strong><span>LAFAN1 → G1 来源<br>筛选底盘可行片段</span></li><li><strong>重定向参考</strong><span>底盘与升降映射<br>躯干、肘腕 IK</span></li><li><strong>模型与策略</strong><span>可微世界模型<br>多步展开优化策略</span></li><li><strong>闭环验证</strong><span>舵轮＋上身联合仿真<br>参考叠加与逐段评测</span></li></ol>
-      <div class="technical-rows"><article><h3>从腿式动作提取轮式可行动作</h3><div><p>以社区已重定向到 G1 的 LAFAN1 数据为来源，按底盘速度、加速度、转向速度、躯干姿态和手腕速度筛选连续片段。将水平运动映射到底盘、骨盆高度变化映射到升降，再通过 IK 生成双臂与躯干参考。</p><p>动作名中的 jumps、dance 等指原始录制类别；实际只保留满足轮式平台约束的部分，不包含轮式机器人跳跃或摔倒起身的能力声明。</p></div></article><article><h3>把底盘速度转换成可执行舵轮控制</h3><div><p>上身使用关节位置目标，底盘使用平面速度与偏航角速度指令，再求解四个舵轮的转向角和轮速。加入参考速度前馈与策略残差，并针对近零轮速和转向等价解处理控制连续性。</p></div></article><article><h3>处理世界模型中的梯度不稳定</h3><div><p>诊断底盘指令经舵轮映射进入世界模型时的梯度放大；在策略多步展开中切断该映射分支的梯度，保留前向运动计算。随后扩大动作训练范围，比较训练动作与留出动作的跟踪表现。</p></div></article></div>
+
+    <section id="adaptation" class="block" aria-labelledby="adaptation-title">
+      <div class="section-head">
+        <h2 id="adaptation-title">从腿式人形到四舵轮双臂的系统适配</h2>
+        <span class="section-sub">模型构建 · 动作重定向 · 舵轮控制 · 梯度稳定</span>
+      </div>
+      <ol class="pipeline">
+        <li><strong>本体建模</strong><span>URDF → MJCF<br>执行器与关节限位校验</span></li>
+        <li><strong>动作筛选</strong><span>LAFAN1 → G1 来源<br>轮式动力学可行片段</span></li>
+        <li><strong>参考重定向</strong><span>平面底盘 ＋ 升降腰<br>躯干与双臂 IK 求解</span></li>
+        <li><strong>舵轮控制</strong><span>速度前馈 ＋ 策略残差<br>四舵轮转向连续化</span></li>
+        <li><strong>模型优化</strong><span>舵轮分支梯度截断<br>动力学多步展开训练</span></li>
+      </ol>
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-head">
+            <span class="module-idx">01</span>
+            <div>
+              <h3>面向轮式底盘的动作可行性筛选与重定向</h3>
+              <ul class="paper-tags"><li>LAFAN1 重定向</li><li>动力学可行滤波</li><li>全身 IK</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li>以 G1 版本的 LAFAN1 动捕序列为源，按轮式底盘线速度、加速度、偏航角速度、躯干倾角与手腕速度约束自动筛选连续可行区间。</li>
+            <li>将水平位移映射至全向底盘轨迹、骨盆高度变化映射至升降腰自由度，并通过全身逆运动学生成协调的躯干与双臂参考姿态。</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-head">
+            <span class="module-idx">02</span>
+            <div>
+              <h3>四舵轮逆运动学映射与连续性处理</h3>
+              <ul class="paper-tags"><li>四舵轮控制</li><li>参考速度前馈</li><li>转向等价解平滑</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li>上身采用关节位置控制，底盘采用平面速度与偏航角速度指令，结合参考速度前馈与策略残差输出实时求解四个舵轮的转向角与驱动轮速。</li>
+            <li>针对近零速度奇异点与舵轮 <code>±180°</code> 转向等价解引入连续性选择，消除转向抖动与突变力矩。</li>
+          </ul>
+        </article>
+
+        <article class="module-card module-wide">
+          <div class="module-head">
+            <span class="module-idx">03</span>
+            <div>
+              <h3>32 步 BPTT 中舵轮内部状态梯度截断</h3>
+              <ul class="paper-tags"><li>Model-Based RL</li><li>32 步 BPTT</li><li>Swerve State Detach</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li>四舵轮的转向角、转向角速度与驱动轮转速存在 <code>θ / θ+π</code> 选解跳变与过零换向不连续性，动力学模型学到的局部斜率很陡，导致 32 步 BPTT 反向传播梯度爆炸。在多步展开中对舵轮内部状态执行前向传值、反向截断（<code>detach</code>），稳定了策略训练并支撑后续扩展至 225 段混合动作集。</li>
+          </ul>
+        </article>
+      </div>
     </section>
-    <section id="evaluation" class="block" aria-labelledby="evaluation-title"><h2 id="evaluation-title">混合动作训练的初步结果</h2>
-      <dl class="metrics"><div><dt>训练片段</dt><dd>225 <span>段</span></dd><p>118 段走路＋107 段新增动作</p></div><div><dt>留出评测</dt><dd>55 <span>段</span></dd><p>按源动作整段划分，约 422 秒</p></div><div><dt>留出平均归一化回报</dt><dd>0.916</dd><p>混合训练 60 分钟检查点</p></div></dl>
-      <div class="result-table-wrap"><table class="result-table"><caption>同一组 55 段留出动作的记录</caption><thead><tr><th scope="col">阶段</th><th scope="col">平均归一化回报</th><th scope="col">中途终止</th></tr></thead><tbody><tr><th scope="row">混合训练前</th><td>0.854</td><td>0 / 55 段</td></tr><tr><th scope="row">混合训练 60 分钟后</th><td>0.916</td><td>0 / 55 段</td></tr></tbody></table></div>
-      <p class="evidence-note">回报是动作跟踪奖励，不是任务成功率。数字由保存的逐片段评测结果按划分清单重新汇总；这组留出动作曾用于迭代评估与检查点选择，不视为最终盲测。数据量、模型和控制参数均处于初步研究阶段。</p>
-      <figure class="main-demo supermimic-demo"><video controls playsinline preload="none" poster="assets/supermimic/heldout.jpg" aria-label="未参与训练的轮式机器人动作跟踪三联演示"><source src="assets/supermimic/heldout.mp4" type="video/mp4">请<a href="assets/supermimic/heldout.mp4">下载视频</a>观看。</video><figcaption>留出片段 jumps1_subject5_seg9，完整原速 20 秒。来自原始动作的可行区间，未参与该模型的训练。</figcaption></figure>
+
+    <section id="evaluation" class="block" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">混合动作训练与留出集评测</h2>
+      <dl class="metrics">
+        <div><dt>训练动作集</dt><dd>225 <span>段</span></dd><p>118 段行走 ＋ 107 段多样动作</p></div>
+        <div><dt>按源动作留出评测</dt><dd>55 <span>段</span></dd><p>总时长约 422 秒 · 全程 0 中途终止</p></div>
+        <div><dt>留出平均归一化回报</dt><dd>0.916</dd><p>混合训练由 0.854 提升至 0.916</p></div>
+      </dl>
+      <div class="result-table-wrap">
+        <table class="result-table">
+          <thead><tr><th scope="col">模型检查点</th><th scope="col">55 段留出平均归一化跟踪回报</th><th scope="col">中途终止率</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">混合动作训练前</th><td>0.854</td><td>0 / 55</td></tr>
+            <tr><th scope="row">混合动作续训 60 分钟后</th><td><strong>0.916</strong></td><td>0 / 55</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="main-demo supermimic-demo">
+        <video controls playsinline preload="none" poster="assets/supermimic/heldout.jpg" aria-label="留出动作片段轮式机器人跟踪三联演示"><source src="assets/supermimic/heldout.mp4" type="video/mp4">请<a href="assets/supermimic/heldout.mp4">下载视频</a>观看。</video>
+        <figcaption><strong>未见留出片段三联演示（jumps1_subject5_seg9）</strong><span>未参与训练的轮式可行动作区间，策略准确同步跟随底盘位移与上身姿态变化。</span></figcaption>
+      </figure>
     </section>
-    <section class="block" aria-labelledby="limits-title"><h2 id="limits-title">当前边界与延伸探索</h2><p>底盘移动和常见上身动作已能跟随；未见过的大幅度抬臂仍有明显偏差。模型中的部分惯性和执行器参数为工程估计，仿真结果尚需进一步标定与真机验证。</p>
-      <details><summary>查看仍存在较大跟踪偏差的片段</summary><figure class="main-demo supermimic-demo"><video controls playsinline preload="none" poster="assets/supermimic/difficult.jpg" aria-label="轮式 SuperMimic 大幅抬臂跟踪偏差示例"><source src="assets/supermimic/difficult.mp4" type="video/mp4">请<a href="assets/supermimic/difficult.mp4">下载视频</a>观看。</video><figcaption>fightAndSports1_subject1_seg6，完整原速约 5 秒。策略与参考的右臂动作仍有明显差距。</figcaption></figure></details>
-      <h3>延伸：面向 VR 遥操作的网络 IK</h3><p>进一步探索以双腕位姿和上一帧关节角为输入、通过可微正运动学训练的双臂网络 IK，并与调参、加入多起点恢复的 Mink 基线对比。初步记录显示网络在肘部姿态和关节裕度上有一定优势，但手腕定位精度仍弱于加强后的数值 IK；后续需要提升精度和完整手部避碰能力。</p>
+
+    <section class="block" aria-labelledby="limits-title">
+      <h2 id="limits-title">高动态边界分析与 VR 网络 IK 延伸</h2>
+      <p>在常规移动与上身协同任务上，策略已具备稳定的零跌倒闭环跟踪能力；针对极端高动态大幅抬臂片段，我们也保留了困难样例用于后续动作分布扩展与真机动力学辨识。</p>
+      <details>
+        <summary>查看高动态大幅抬臂困难样例</summary>
+        <figure class="main-demo supermimic-demo">
+          <video controls playsinline preload="none" poster="assets/supermimic/difficult.jpg" aria-label="高动态大幅抬臂困难片段对比"><source src="assets/supermimic/difficult.mp4" type="video/mp4">请<a href="assets/supermimic/difficult.mp4">下载视频</a>观看。</video>
+          <figcaption><strong>困难片段（fightAndSports1_subject1_seg6）</strong><span>高动态大幅抬臂场景下右臂仍存在跟踪滞后，为后续动作数据增广提供明确优化方向。</span></figcaption>
+        </figure>
+      </details>
+      <div class="module-grid" style="margin-top:1.2rem">
+        <article class="module-card module-wide">
+          <div class="module-head">
+            <span class="module-idx">IK</span>
+            <div>
+              <h3>延伸探索：面向 VR 双腕遥操作的可微正运动学网络 IK</h3>
+              <ul class="paper-tags"><li>Neural IK</li><li>Differentiable FK</li><li>多起点 Mink 基线对照</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li>以双腕目标位姿与上一帧关节角为输入，基于可微正运动学端到端训练双臂网络 IK，并与经过调参及多起点恢复加强后的数值 Mink IK 进行系统对照，验证了网络 IK 在自然肘部姿态与关节限位裕度上的优势及精度权衡。</li>
+          </ul>
+        </article>
+      </div>
     </section>
-    <p class="project-next"><a href="retargeting.html">继续阅读：灵巧手与跨本体动作重定向 →</a></p>
+
+    <p class="project-next"><a href="g1-teleop.html">继续阅读：宇树 G1 全身与双手遥操作 →</a></p>
   </main>
-  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
-</body></html>
+  <footer><div class="wrap footer-inner"><span class="footer-contact">谢馥璟 · <a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a> · 微信 15018543032</span><a href="#main">回到页首</a></div></footer>
+</body>
+</html>

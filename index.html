@@ -4,72 +4,140 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
-  <title>具身智能与机器人导航 · 个人简介</title>
+  <meta name="description" content="谢馥璟（Fujing Xie）个人主页：机器人学与具身智能算法及系统研发，覆盖 VLA 后训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与长期定位。">
+  <title>谢馥璟 · 个人简介</title>
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar"><div class="wrap bar-inner">
-    <a class="brand" href="index.html">具身智能与导航</a>
+    <a class="brand" href="index.html">谢馥璟</a>
     <nav aria-label="主导航"><a href="index.html" aria-current="page">个人简介</a>
-      <a href="project-index.html">机器人项目</a>
+      <a href="project-index.html">工作成果</a>
       <a href="research.html">研究论文</a>
       <a href="experience.html">个人经历</a>
-      <a href="service.html">专利与学术服务</a></nav>
+      <a href="service.html">学术服务</a></nav>
   </div></header>
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="focus"><div class="wrap profile">
-      <img class="avatar" src="assets/avatar.png" alt="圆形移动机器人插画" width="144" height="144">
-      <div class="bio"><h1 id="focus">具身智能与机器人导航</h1>
-        <p>我关注机器人如何理解环境，并在真实世界中完成任务。研究从<strong>室内激光雷达定位与语义导航</strong>出发，延伸到<strong>双臂操作、视觉语言动作模型与真机数据闭环</strong>。</p>
-        <p>在导航任务中，我把<a href="research.html#planning">语义地图交给语言模型</a>，让机器人读懂电梯停运这样的临时通知，或根据物品描述推断该先去哪个房间寻找。</p>
-        <p>近期围绕快递供包和前置仓抓取开展机器人学习：连接遥操作、策略训练与实时执行，并探索 Agent 辅助 Real2Sim2Real 和 Mask 引导的目标抓取。</p>
-        <div class="bio-links"><a class="primary" href="shelf-grasping.html">Mask 引导抓取</a><a href="projects.html#parcel">快递供包</a><a href="research.html">研究论文</a><a href="project-index.html">全部机器人项目</a><a href="experience.html">工作与教育经历</a></div>
+      <img class="avatar" src="assets/avatar-me.jpg" alt="谢馥璟个人照片" width="144" height="144">
+      <div class="bio"><h1 id="focus">谢馥璟 <span class="name-en" lang="en">Fujing Xie</span></h1>
+        <p>上海科技大学 <a href="https://robotics.shanghaitech.edu.cn/"><strong>MARS 实验室</strong></a>（移动自主机器人系统实验室）博士、德国波恩大学 <a href="https://rpl.uni-bonn.de/"><strong>RPL 实验室</strong></a>（机器人感知与学习实验室）访问学者，专注机器人学与具身智能算法及系统研发。覆盖 <strong>VLA 策略训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与多传感器 SLAM/定位</strong>，已发表第一作者论文 4 篇（IEEE RA-L×2、IROS、ROBIO）及共同一作 IEEE RA-L 在审论文 1 篇。</p>
+        <p>近期围绕前置仓双臂抓取与快递供包场景，开展 Quest VR / 外骨骼遥操数采、VLA 后训练（RECAP / DAgger / RTC）、Mask 引导目标抓取、Real2Sim2Real 策略迁移与数据增强，以及基于第一视角人类视频（Ego-to-Robot）的跨本体操作学习。</p>
+        <div class="bio-links"><a class="primary" href="shelf-grasping.html">前置仓抓取</a><a href="projects.html#parcel">快递供包</a><a href="research.html">研究论文</a><a href="project-index.html">全部工作成果</a><a href="experience.html">工作与教育经历</a></div>
+        <p class="bio-contact"><span>邮箱：<a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a></span><span>微信：<code>15018543032</code></span><span><a href="https://scholar.google.com/citations?user=kof9nugAAAAJ">Google Scholar</a></span></p>
       </div>
     </div></section>
     <div class="wrap">
       <section class="block" aria-labelledby="news"><h2 id="news">近期动态</h2>
-        <ol class="timeline"><li class="event"><span class="year">2026.12</span><div><h3>前置仓抓取：从重建仿真到真机试验</h3><p>完成 97 条仿真训练轨迹与 9 条验证轨迹的验收，训练纯仿真及仿真＋真实数据两组 DiT，推进真机迁移；另开展 π0.5 四图输入的 Mask 引导抓取。 <a href="shelf-grasping.html">阶段成果与视频</a></p></div></li>
-          <li class="event"><span class="year">2026.11</span><div><h3>快递供包：从遥操作到策略执行</h3><p>2026.07–2026.11 参与双臂灵巧手供包项目，搭建采集、处理、训练与部署链路。 <a href="projects.html#parcel">项目详情与实机演示</a></p></div></li>
-          <li class="event"><span class="year">2026</span><div><h3>开放词汇物体导航研究发表于 RA-L</h3><p>把物体常识与房间关系结合，用仿真和实机检验搜索策略。 <a href="research.html#search">研究简介</a></p></div></li>
+        <ol class="timeline"><li class="event"><span class="year">2026.10<br>至今</span><div><h3>前置仓双臂抓取项目</h3><p>围绕前置仓货架操作场景，开展基础前置仓抓取、Mask 引导目标抓取、第一视角人类视频跨本体学习（Ego-to-Robot）及 Real2Sim2Real 等方向探索。 <a href="shelf-grasping.html">前置仓方案与演示</a> · <a href="ego-to-robot.html">第一视角跨本体</a></p></div></li>
+          <li class="event"><span class="year">2026.11</span><div><h3>双臂灵巧手快递供包：全流程研发与真机落地</h3><p>2026.07–2026.11 覆盖外骨骼与灵巧手遥操数采、数据审阅、π0.5 策略训练与 RECAP / TT-RTC 后训练调优、TensorRT 部署及 DAgger 纠错迭代；连续翻包裹最高 <strong>1300+</strong> 件/小时，左右臂协作供料与翻面达 <strong>4.5 秒/件</strong>。 <a href="projects.html#parcel">架构拆解与实机演示</a></p></div></li>
+          <li class="event"><span class="year">2026.11</span><div><h3>PreNav：面向半静态环境的扩散搜索参考规划（Submitted to IEEE RA-L · 共一）</h3><p>出发前单次 LLM 家具先验 + 5.24M 条件扩散 ~1 s 预生成搜索带（较 TSP 提速 25.8×），在线零大模型由 Fetch + SAM 3 真机实测 13/15 成功。 <a href="research.html#diffusion">论文与真机演示</a></p></div></li>
+          <li class="event"><span class="year">2026.07</span><div><h3>取得上海科技大学电子信息博士学位</h3><p>完成博士学位论文答辩，正式取得上海科技大学电子信息博士学位。</p></div></li>
+          <li class="event"><span class="year">2026.06</span><div><h3>加入 RoboScience，从事具身智能算法研发</h3><p>全职加入 RoboScience，聚焦双臂灵巧手操作、VLA 后训练、跨本体操作学习与 Real2Sim2Real 等具身智能算法研发与系统落地。 <a href="project-index.html">查看全部工作成果</a></p></div></li>
+          <li class="event"><span class="year">2026.06</span><div><h3>ICRA 2026 腿足机器人挑战赛三项国际奖项 &amp; Workshop Best Poster Finalist</h3><p>随上海科技大学 Star Explorer 团队获 Legged Robot Challenges 总成绩第三名、Best in Class: Mobility 与 Best in Class: Autonomy；osmAG-LLM 入选 ICRA 2026 Prior Maps Workshop Best Poster Finalist。 <a href="experience.html#awards">查看证书与赛场真机演示</a></p></div></li>
+          <li class="event"><span class="year">2026</span><div><h3>osmAG-LLM 发表于 IEEE RA-L：轻量 Agent 空间记忆与主动搜索</h3><p>以 0.62–3.2 MB 文本层级记忆替代 GB 级稠密图，Fetch 真机在 410 m² 校园实景完成静态/移位/未建图检索（房间召回 100%）。 <a href="research.html#search">论文与真机演示</a></p></div></li>
           <li class="event"><span class="year">2026.01</span><div><h3>完成德国访问研究</h3><p>交流期间研究了语义地图引导的目标搜索，并探索用扩散模型生成搜索路径。</p></div></li>
-          <li class="event"><span class="year">2025</span><div><h3>在 IROS 发表机器人导航研究</h3><p>让机器人在规划路线时同时考虑地图结构和环境中的临时信息。 <a href="research.html#planning">研究简介</a></p></div></li>
+          <li class="event"><span class="year">2025</span><div><h3>双 Agent 协同导航研究发表于 IROS</h3><p>事件监控与通行经验双 LLM Agent 显式调用确定性 A* / ROS move_base 审批重规划，6,200 m² 校园图路径缩短 58%、零禁区闯入。 <a href="research.html#planning">论文与 ROS 演示</a></p></div></li>
         </ol>
         <details><summary>更早的动态</summary><ol class="timeline">
-          <li class="event"><span class="year">2024</span><div><h3>在 ROBIO 发表路径规划研究</h3><p>考察语言模型能否读懂地图中房间与楼层之间的拓扑和层级关系。</p></div></li>
-          <li class="event"><span class="year">2023</span><div><h3>室内长期定位研究发表于 RA-L</h3><p>以墙面和门等稳定结构为参照，研究杂乱环境中的激光雷达定位。</p></div></li>
+          <li class="event"><span class="year">2024</span><div><h3>Agent 原生空间地图与端侧微调发表于 ROBIO</h3><p>提出 LLM 友好的 osmAG 拓扑变体并 LoRA 微调 LLaMA2-13B，拓扑规划达 95–98%（未见布局 97%）。 <a href="research.html#hierarchy">论文详情</a></p></div></li>
+          <li class="event"><span class="year">2024</span><div><h3>长期 LiDAR 定位 AGLoc 发表于 IEEE RA-L</h3><p>64 线 Hesai 3D LiDAR 真机实测 + C++/ROS 实现，依托持久墙体/门洞达成无 IMU/里程计 12.5 ms/帧跟踪与 ≥98% 全局定位。 <a href="research.html#localize">论文与真机演示</a></p></div></li>
         </ol></details>
       </section>
 
 <section class="block project-feature" aria-labelledby="shelf-feature">
-      <div class="section-head"><h2 id="shelf-feature">前置仓目标抓取</h2><a href="shelf-grasping.html">查看项目</a></div>
-      <div class="feature-grid"><a class="feature-image" href="shelf-grasping.html#demos"><img src="assets/shelf/mixed-real.jpg" width="960" height="540" alt="DiT 控制灵巧手抓取 mask 指定的易拉罐" loading="lazy"><span>真机观测回放</span></a>
-      <div><p class="eyebrow">DiT live · Real2Sim2Real · π0.5</p><h3>指定目标，<br>让抓取策略走向真机</h3><p>利用 Agent 辅助重建和迭代仿真环境，采集物理有效的示教数据，训练 DiT 并迁移至真机；以独立黑白 mask 为 π0.5 增加目标条件。</p><p class="feature-result"><strong>97 条仿真训练轨迹</strong><br><span>另有 9 条验证轨迹；两组 DiT 已进入真机试验</span></p><a href="shelf-grasping.html#dit">了解仿真到真机流程</a></div></div>
+      <div class="section-head"><h2 id="shelf-feature">前置仓双臂抓取与操作</h2><a href="shelf-grasping.html">查看完整方案</a></div>
+      <div class="feature-grid"><a class="feature-image" href="shelf-grasping.html#warehouse-demo"><img src="assets/shelf/shelf-cover.jpg" width="960" height="540" alt="前置仓双臂机器人在密集货架拣选与打包台作业" loading="lazy"><span>观看真机与仿真演示</span></a>
+      <div><p class="eyebrow">2026.10–至今 · Quest VR · π0.5 四图 Mask · Real2Sim ＋ RL 数据教师</p><h3>从 23 条真机示范到<br>数字孪生与 RL 数据教师闭环</h3><p>以 Quest VR 遥操与 π0.5 四图 Mask 指定目标抓取为主线，并针对少量真机示范难泛化的瓶颈，完成三视角数字孪生标定验证，提出“规划器抓取先验＋512 并行无渲染状态 PPO”数据教师混合训练 DiT。</p><p class="feature-result"><strong>真机中罐 0/5 → 6/12 · 仿真右罐 1/18 → 15/18</strong><br><span>覆盖 VR 数采、像素级目标指代、数字孪生标定归因与 RL 数据教师对比</span></p><a href="shelf-grasping.html#dit">查看完整方案、实验对比与演示 →</a></div></div>
     </section>
-      <section class="block project-feature" aria-labelledby="parcel-feature">
-        <div class="section-head"><h2 id="parcel-feature">机器人操作实践</h2><a href="projects.html#parcel">查看完整项目</a></div>
+      <section class="block project-feature" aria-labelledby="ego-feature">
+        <div class="section-head"><h2 id="ego-feature">第一视角人类视频跨本体操作学习</h2><a href="ego-to-robot.html">查看方案与三机演示</a></div>
         <div class="feature-grid">
-          <a class="feature-image" href="projects.html#demos"><img src="assets/parcel/single-policy.jpg" width="960" height="540" alt="双臂灵巧手在工作台上翻转快递包裹" loading="lazy"><span>观看实机演示</span></a>
-          <div><p class="eyebrow">2026.07–2026.11 · 快递供包</p><h3>把示范数据转化为<br>真实机器人动作</h3><p>围绕包裹翻面和双臂协作，构建从遥操、数据审阅、策略学习到实时执行与纠正数据回流的完整链路。</p><p class="feature-result"><strong>1300+ 件/小时</strong><br><span>单脑翻包裹团队阶段验收最高值</span></p><a href="projects.html#pipeline">了解系统设计</a></div>
+          <a class="feature-image" href="ego-to-robot.html#ego-robots"><img src="assets/ego/ego_card_thumb.jpg" width="1280" height="720" alt="一套人类第一视角视频驱动 PlanB、LINKHOU、Rex 三台异构机器人" loading="lazy"><span>观看三机同框演示</span></a>
+          <div>
+            <p class="eyebrow">2026.10–至今 · Meta Aria · 跨三台异构人形 · 点云 DiT · 仿真留出评测</p>
+            <h3>一次人类第一视角录制，<br>驱动三台异构人形机器人</h3>
+            <p>解耦本体无关的人手/场景测量与按本体执行的抓取拟合、IK 规划及 MuJoCo 物理验收；通过区分撤离手型、权重 EMA 与零新数据的实测“抬升记忆”，根除放回重抓循环（104→14）。</p>
+            <p class="feature-result"><strong>92 / 102（90%） · LINKHOU 71 · Rex 73</strong><br><span>102 个留出场景三随机种子均值 · 82% 人类视频转化物理示教</span></p>
+            <a href="ego-to-robot.html#ego-diagnosis">查看策略提升与三机演示 →</a>
+          </div>
         </div>
       </section>
-<section class="block" aria-labelledby="supermimic-feature"><div class="section-head"><h2 id="supermimic-feature">世界模型与轮式动作跟踪</h2><a href="supermimic.html">项目与演示</a></div><div class="feature-grid"><a href="supermimic.html#mobile-demo"><img class="project-image" src="assets/supermimic/walk.jpg" width="1920" height="720" alt="灵猴轮式机器人参考动作与 SuperMimic 策略仿真对比" loading="lazy"></a><div><p class="eyebrow">2026.10 · 初步仿真验证</p><h3>SuperMimic 适配轮式双臂平台</h3><p>从人体动作中筛选移动底盘可行的片段，结合舵轮控制与可微世界模型，探索底盘和上身的协同跟踪。</p><p>225 段训练动作、55 段留出评测；展示训练内动作、未见片段及当前跟踪边界。</p><a href="supermimic.html">了解适配与结果 →</a></div></div></section>
-<section class="block" aria-labelledby="task-projects"><div class="section-head"><h2 id="task-projects">长程操作与全身遥操</h2><a href="project-index.html">全部项目</a></div><div class="project-cards"><a class="project-card" href="tea.html"><img src="assets/tea/tea-policy.jpg" width="1280" height="720" alt="双臂灵巧手操作茶壶、茶勺与茶具" loading="lazy"><div><p class="eyebrow">2026.10 · 长程操作 / DAgger</p><h3>双臂灵巧手茶艺</h3><p>高质量示范、DINOv3 视觉特征、实时部署与人工纠正回流。</p><span>观看茶艺阶段演示 →</span></div></a><a class="project-card" href="g1-teleop.html"><img src="assets/g1/pico-sonic.jpg" width="1280" height="720" alt="操作者通过 PICO 动捕遥操屏幕中的 G1 仿真" loading="lazy"><div><p class="eyebrow">2026.08 · PICO / MANUS / SONIC</p><h3>G1 全身与双手遥操作</h3><p>五 Tracker 身体骨架与双手套输入，在 MuJoCo 中联合驱动人形机器人。</p><span>观看遥操现场录像 →</span></div></a></div></section>
-<section class="block" aria-labelledby="more-projects"><div class="section-head"><h2 id="more-projects">感知地图与跨本体操作</h2><a href="project-index.html">全部项目</a></div><div class="project-cards">
-      <a class="project-card" href="retargeting.html"><img src="assets/retarget/umi-grasp.jpg" width="1280" height="712" alt="UMI 与天机臂 XHand 在 MuJoCo 中同步抓取长方体" loading="lazy"><div><p class="eyebrow">MANUS · XHand / Pro · UMI</p><h3>灵巧手遥操作与动作重定向</h3><p>从手套关键点到 21 自由度灵巧手控制，并将两指夹爪动作迁移到机械臂与灵巧手组合。</p></div></a>
-      <a class="project-card" href="scenegraph.html"><img src="assets/scenegraph/map-demo.jpg" width="1280" height="768" alt="货架点云中的二维码位置和坐标轴" loading="lazy"><div><p class="eyebrow">鱼眼图像 · SLAM · QR / AprilTag</p><h3>可按 ID 查询的货架场景图</h3><p>从多帧标记观测构建 3D 位姿地图，对齐机器人坐标系，连接环境感知与目标查询。</p></div></a>
+      <section class="block project-feature" aria-labelledby="parcel-feature">
+        <div class="section-head"><h2 id="parcel-feature">双臂灵巧手快递供包</h2><a href="projects.html#parcel">查看完整架构与演示</a></div>
+        <div class="feature-grid">
+          <a class="feature-image" href="projects.html#demos"><img src="assets/parcel/single-policy.jpg" width="960" height="540" alt="双臂灵巧手在工作台上翻转快递包裹" loading="lazy"><span>观看原速实机演示</span></a>
+          <div>
+            <p class="eyebrow">2026.07–2026.11 · 全流程研发 · π0.5 · RECAP / TT-RTC · DAgger</p>
+            <h3>高节拍连续翻包裹与<br>左右臂分工协作供料</h3>
+            <p>围绕 38 维双臂双灵巧手平台，贯通外骨骼/手套遥操数采、数据审阅、π0.5 策略训练与基于价值模型的 RECAP 优势条件后训练、RTC / TT-RTC 动作分块、TensorRT 实时部署与 DAgger 纠错迭代全流程。</p>
+            <p class="feature-result"><strong>1300+ 件/小时 · 4.5 秒/件 · &gt;2× 推理加速</strong><br><span>连续翻包裹最高验收 · 左右臂协作+RECAP 节奏 · Thor TensorRT 121–139 ms</span></p>
+            <a href="projects.html#architecture">查看五阶段系统架构与评测 →</a>
+          </div>
+        </div>
+      </section>
+<section class="block" aria-labelledby="supermimic-feature"><div class="section-head"><h2 id="supermimic-feature">Model-Based RL 与轮式全身动作跟踪</h2><a href="supermimic.html">查看方案与仿真演示</a></div><div class="feature-grid"><a href="supermimic.html#mobile-demo"><img class="project-image" src="assets/supermimic/supermimic-cover.jpg" width="1280" height="720" alt="G1 动作来源、灵猴运动学重定向与轮式 SuperMimic 物理仿真跟踪三联对比" loading="lazy"></a><div><p class="eyebrow">2026.11 · Model-Based RL · 四舵轮双臂</p><h3>SuperMimic 轮式全身动作跟踪</h3><p>完成灵猴四舵轮升降双臂仿真建模与人体动捕重定向，设计“参考速度前馈＋策略残差”舵轮控制并在 32 步 BPTT 中截断舵轮内部状态梯度消除反向传播不稳定。</p><p class="feature-result"><strong>0.854 → 0.916</strong><br><span>混合动作训练后 55 段未见动作平均归一化跟踪回报（0/55 中途终止）</span></p><a href="supermimic.html">查看方案与仿真演示 →</a></div></div></section>
+<section class="block" aria-labelledby="task-projects"><div class="section-head"><h2 id="task-projects">长程操作与全身遥操</h2><a href="project-index.html">全部工作成果</a></div><div class="project-cards"><a class="project-card" href="tea.html"><img src="assets/tea/tea-policy.jpg" width="1280" height="720" alt="双臂灵巧手操作茶壶、茶勺与茶具" loading="lazy"><div><p class="eyebrow">2026.09–2026.10 · 长程任务 / 精细双臂操作</p><h3>双臂灵巧手茶艺</h3><p>面向步骤多、接触精度要求高的桌面茶艺长程操作任务，探索双臂灵巧手长程视觉策略的训练与真机交互优化。</p><span>查看任务与实机演示 →</span></div></a><a class="project-card" href="g1-teleop.html"><img src="assets/g1/pico-sonic.jpg" width="1280" height="720" alt="操作者通过 PICO 动捕与 MANUS 手套联合遥操宇树 G1" loading="lazy"><div><p class="eyebrow">2026.08 · 人形机器人 / 全身与灵巧手遥操</p><h3>宇树 G1 全身与双手遥操作</h3><p>为宇树 G1 人形机器人与多型号多指灵巧手搭建自然直观的全身联合遥操作接口，服务日常真机示范采集与动作验证。</p><span>查看系统与现场演示 →</span></div></a></div></section>
+<section class="block" aria-labelledby="more-projects"><div class="section-head"><h2 id="more-projects">感知地图与跨本体操作</h2><a href="project-index.html">全部工作成果</a></div><div class="project-cards">
+      <a class="project-card" href="retargeting.html"><img src="assets/retarget/umi-grasp.jpg" width="1280" height="712" alt="UMI 与天机臂 XHand 在 MuJoCo 中同步抓取长方体" loading="lazy"><div><p class="eyebrow">2026.07–2026.08 · 灵巧手控制 / 跨本体迁移</p><h3>灵巧手遥操作与跨本体重定向</h3><p>完成人手到 XHand Pro 的动作重定向，并针对 UMI 手持数据向机械臂＋灵巧手迁移时的形态与视野差异，寻找合理的抓取映射与腕部外参配置以尽量缩小迁移 gap。</p><span>查看方案与仿真演示 →</span></div></a>
+      <a class="project-card" href="scenegraph.html"><img src="assets/scenegraph/map-demo.jpg" width="1280" height="768" alt="货架点云中的二维码位置和坐标轴" loading="lazy"><div><p class="eyebrow">2026.06–2026.08 · 三维环境感知 / 货架定位</p><h3>可按 ID 查询的货架场景图</h3><p>面向大型密集货架环境中的精准商品定位需求，构建与机器人地图坐标系对齐、支持按编号快速查询与反定位的三维货架场景图。</p><span>查看方案与建图效果 →</span></div></a>
     </div></section>
-      <section class="block" aria-labelledby="selected"><div class="section-head"><h2 id="selected">代表工作</h2><a href="research.html">全部 7 篇论文</a></div>
-        <div class="works">
-        <article class="work"><img src="assets/search.webp" width="480" height="270" loading="lazy" alt="搜索起点、候选路线与目标房间示意"><div><span>开放词汇物体导航</span><h3 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h3><a class="work-note" href="research.html#search">中文简介</a></div></article>
-<article class="work"><img src="assets/planning.webp" width="480" height="270" loading="lazy" alt="楼层与通道的连接关系示意"><div><span>语言模型与路径规划</span><h3 lang="en"><a href="https://arxiv.org/abs/2409.08493">Intelligent LiDAR Navigation: Leveraging External Information and Semantic Maps with LLM as Copilot</a></h3><a class="work-note" href="research.html#planning">中文简介</a></div></article>
-<article class="work"><img src="assets/localize.webp" width="480" height="270" loading="lazy" alt="激光观测与室内平面结构匹配示意"><div><span>室内长期定位</span><h3 lang="en"><a href="https://arxiv.org/abs/2308.05593">Robust Lifelong Indoor LiDAR Localization using the Area Graph</a></h3><a class="work-note" href="research.html#localize">中文简介</a></div></article>
+      <section class="block" aria-labelledby="selected"><div class="section-head"><h2 id="selected">博士代表论文 · Agentic Navigation 与真机闭环</h2><a href="research.html">全部 7 篇论文与真机演示 →</a></div>
+        <div class="works works-4">
+          <article class="work">
+            <a class="work-thumb" href="research.html#diffusion">
+              <img src="assets/papers/prenav-real.jpg" width="960" height="540" loading="lazy" alt="PreNav Fetch 真机在 200 余平方米杂乱实验室执行开放词汇搜索">
+              <span class="work-badge">▶ Fetch 真机演示</span>
+            </a>
+            <div>
+              <div class="work-meta"><span>System-2 预规划 × System-1 快执行</span><span class="work-venue">Submitted to RA-L · 共一</span></div>
+              <h3 lang="en"><a href="https://arxiv.org/abs/2611.15093">Decide Before You Move: Diffusion-Generated Search Reference for Zero-Shot Open-Vocabulary Object Navigation</a></h3>
+              <p class="work-takeaway">出发前单次 LLM 先验 + 5.24M 扩散 ~1 s 预生成搜索带（提速 25.8×），在线零大模型由 Fetch + SAM 3 快执行，&gt;200 m² 实机 13/15。</p>
+              <a class="work-note" href="research.html#diffusion">观看 Fetch 真机演示 →</a>
+            </div>
+          </article>
+          <article class="work">
+            <a class="work-thumb" href="research.html#search">
+              <img src="assets/papers/osmag-llm-real.jpg" width="960" height="540" loading="lazy" alt="osmAG-LLM Fetch 真机在 410 平方米真实校园检索目标并由 VLM 闭环确认">
+              <span class="work-badge">▶ 410 m² Fetch 真机</span>
+            </a>
+            <div>
+              <div class="work-meta"><span>MB 级空间记忆 × 主动检证闭环</span><span class="work-venue">IEEE RA-L 2026 · 一作</span></div>
+              <h3 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h3>
+              <p class="work-takeaway">文本记忆压缩 200–460×，Fetch 实机结合 ROS move_base、开放词汇检测与 VLM 确认，410 m² 校园房间召回 100%、移位恢复 0.70。</p>
+              <a class="work-note" href="research.html#search">观看 410 m² 真机演示 →</a>
+            </div>
+          </article>
+          <article class="work">
+            <a class="work-thumb" href="research.html#planning">
+              <img src="assets/papers/iros-copilot-ros.jpg" width="960" height="540" loading="lazy" alt="双 Agent 联动 ROS move_base 在真实校园多层建筑图上拦截故障电梯与楼梯">
+              <span class="work-badge ros">▶ ROS 跨楼层演示</span>
+            </a>
+            <div>
+              <div class="work-meta"><span>双 Agent 编排 × 确定性工具校验</span><span class="work-venue">IROS 2025 · 一作</span></div>
+              <h3 lang="en"><a href="https://arxiv.org/abs/2409.08493">Intelligent LiDAR Navigation: Leveraging External Information and Semantic Maps with LLM as Copilot</a></h3>
+              <p class="work-takeaway">双 LLM Agent 解析真实公告与通行经验，显式调用 A* / ROS move_base 审批重规划，6,200 m² 校园图总路径缩 58%、零禁区闯入。</p>
+              <a class="work-note" href="research.html#planning">观看 ROS 演示与架构 →</a>
+            </div>
+          </article>
+          <article class="work">
+            <a class="work-thumb" href="research.html#localize">
+              <img src="assets/papers/agloc-real.jpg" width="960" height="540" loading="lazy" alt="AGLoc 64 线 Hesai 3D LiDAR 实机在真实长廊中实时匹配 osmAG 墙体与门洞">
+              <span class="work-badge">▶ 64 线 LiDAR 真机</span>
+            </a>
+            <div>
+              <div class="work-meta"><span>System-0 科班免维护长期定位</span><span class="work-venue">IEEE RA-L 2024 · 一作</span></div>
+              <h3 lang="en"><a href="https://arxiv.org/abs/2308.05593">Robust Lifelong Indoor LiDAR Localization using the Area Graph</a></h3>
+              <p class="work-takeaway">C++/ROS 实现，64 线 Hesai LiDAR 实机匹配持久墙体/门洞，无 IMU/里程计 12.5 ms/帧跟踪（长廊 ATE 0.10–0.12 m）、全局定位 ≥98%。</p>
+              <a class="work-note" href="research.html#localize">观看 LiDAR 真机演示 →</a>
+            </div>
+          </article>
         </div>
       </section>
     </div>
   </main>
-  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+  <footer><div class="wrap footer-inner"><span class="footer-contact">谢馥璟 · <a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a> · 微信 15018543032</span><a href="#main">回到页首</a></div></footer>
 </body>
 </html>

@@ -4,105 +4,258 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
-  <title>具身智能与机器人导航 · 研究论文</title>
+  <meta name="description" content="谢馥璟（Fujing Xie）个人主页：机器人学与具身智能算法及系统研发，覆盖 VLA 后训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与长期定位。">
+  <title>谢馥璟 · 研究论文</title>
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar"><div class="wrap bar-inner">
-    <a class="brand" href="index.html">具身智能与导航</a>
+    <a class="brand" href="index.html">谢馥璟</a>
     <nav aria-label="主导航"><a href="index.html">个人简介</a>
-      <a href="project-index.html">机器人项目</a>
+      <a href="project-index.html">工作成果</a>
       <a href="research.html" aria-current="page">研究论文</a>
       <a href="experience.html">个人经历</a>
-      <a href="service.html">专利与学术服务</a></nav>
+      <a href="service.html">学术服务</a></nav>
   </div></header>
-  <main id="main" class="wrap inner" tabindex="-1">
-    <h1>研究论文</h1>
-    <p class="lead">机器人如何在物体被移动、通道临时关闭的环境里找到目标？这些论文从激光定位、地图表示和搜索策略三个角度研究这个问题。</p>
-    <article id="search" class="paper">
-      <div class="paper-meta">
-        <p class="venue">IEEE Robotics and Automation Letters · 2026</p>
-        <img src="assets/search.webp" alt="根据语义地图搜索多个候选房间的示意图" width="480" height="270" loading="lazy">
+  <main id="main" class="wrap inner research-page" tabindex="-1">
+    <header class="research-hero">
+      <p class="eyebrow">PHD RESEARCH · AGENTIC ROBOTICS &amp; REAL-ROBOT NAVIGATION</p>
+      <div class="section-head" style="margin-bottom:.6rem">
+        <h1>研究论文</h1>
+        <a class="primary" href="https://scholar.google.com/citations?user=kof9nugAAAAJ">Google Scholar →</a>
       </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h2>
-        <p class="authors" lang="en">Fujing Xie, Sören Schwertfeger, Hermann Blum</p>
-        <p>杯子被挪走后，机器人还能去哪里找？这项工作用语义地图记录较稳定的房间结构，再由语言模型推断目标可能出现的位置。机器人边走边观察，在仿真和实机中都测试了物体移动或未被预先标记的情况。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2507.12753">arXiv</a><a href="https://arxiv.org/pdf/2507.12753">全文 PDF</a><a href="https://github.com/xiexiexiaoxiexie/osmAG-LLM">代码与数据</a></div>
+      <p class="lead">博士期间在上海科技大学 <a href="https://robotics.shanghaitech.edu.cn/"><strong>MARS 实验室</strong></a>开展研究，并于德国波恩大学 <a href="https://rpl.uni-bonn.de/"><strong>RPL 实验室</strong></a>访问合作完成两篇开放词汇导航工作。面向物体移位、通道变化的大尺度真实建筑，我们<strong>不做纯模拟、直接预测低层动作的传统 VLN</strong>，而是构建<strong>科班真机可落地的 Agentic 分层导航架构</strong>：以 MB 级文本地图 <code>osmAG</code> 作为空间记忆，把 LLM / 扩散的高层推理与确定性机器人底座（C++/ROS、A*、<code>move_base</code>、64 线 3D LiDAR 定位）解耦耦合。</p>
+
+      <div class="osmag-banner" aria-label="osmAG 结构化空间记忆底座">
+        <figure class="osmag-figure">
+          <img src="assets/papers/figs/osmag_campus_map.png" alt="上海科技大学真实校园建筑的 osmAG 语义拓扑地图" width="1386" height="752" loading="lazy">
+          <figcaption>上海科技大学真实教学楼 <code>osmAG</code>：蓝线为长期不变的区域多边形（Area），红线为门洞连通关系（Passage）。</figcaption>
+        </figure>
+        <div class="osmag-text">
+          <span class="stack-layer">SHARED SPATIAL MEMORY · OSMAG</span>
+          <h2>核心底座：文本化层级拓扑地图 osmAG</h2>
+          <p>真实建筑里小物体频繁移位，但墙体、房间与门洞拓扑长期稳定。<code>osmAG</code> 用仅数百 KB 至数 MB 的开源 XML 文本记录建筑层级（楼栋 → 楼层 → 区域 → 房间）与门洞连通关系：</p>
+          <ul>
+            <li><strong>对底层真机</strong>：直接作为免维护 3D LiDAR 定位的结构参照与 A* / ROS <code>move_base</code> 规划底图；</li>
+            <li><strong>对基础模型</strong>：天然文本可读，无需稠密点云编码即可支持 LLM 零样本推理、外部公告关联与粗到细检索。</li>
+          </ul>
+        </div>
       </div>
-    </article>
-    <article id="diffusion" class="paper">
-      <div class="paper-meta">
-        <p class="venue">arXiv 预印本 · 2026</p>
+    </header>
+
+    <section class="paper-group" aria-labelledby="core-papers">
+      <div class="group-head">
+        <h2 id="core-papers">核心论文（4 篇第一作者已发表 · 1 篇共同一作 IEEE RA-L 在审）</h2>
+        <span class="group-count">按时间倒序 · 2024–2026</span>
       </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2611.15093">Decide Before You Move: Diffusion-Generated Search Reference for Zero-Shot Open-Vocabulary Object Navigation in Semi-Static Environments</a></h2>
-        <p class="authors" lang="en">Yuxuan Feng, Fujing Xie, Sören Schwertfeger, Hermann Blum</p>
-        <p>PreNav 在机器人出发前生成一条搜索参考路径。语言模型根据物体与家具的常见位置关系估计搜索区域，条件扩散模型把它转成有先后顺序的路线。机器人沿途检测目标，发现后再靠近；实验覆盖仿真场景和实物被移动的室内场景。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2611.15093">arXiv</a><a href="https://arxiv.org/pdf/2611.15093">全文 PDF</a></div>
+
+      <!-- 1. PreNav -->
+      <article id="diffusion" class="paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">Submitted to IEEE RA-L · arXiv 2026</p>
+            <span class="role-badge">共同一作</span>
+          </div>
+          <p class="lab-line">上科大 MARS Lab × 波恩大学 RPL Lab</p>
+          <figure class="paper-media">
+            <video controls playsinline preload="none" poster="assets/papers/prenav-real.jpg" aria-label="PreNav Fetch 真机开放词汇搜索演示">
+              <source src="assets/papers/prenav-real.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/papers/prenav-real.mp4">下载观看</a>。
+            </video>
+            <figcaption><span class="env-pill real">Fetch 真机实测</span> &gt;200 m² 杂乱实验室：扩散搜索带 + SAM 3 开放词汇检索</figcaption>
+          </figure>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2611.15093">Decide Before You Move: Diffusion-Generated Search Reference for Zero-Shot Open-Vocabulary Object Navigation in Semi-Static Environments</a></h3>
+          <p class="authors" lang="en">Yuxuan Feng*, <strong>Fujing Xie*</strong>, Sören Schwertfeger, Hermann Blum <span class="cofirst-note">（* 共同第一作者 · Submitted to IEEE RA-L）</span></p>
+          <p class="paper-summary">针对半静态场景中静态坐标地图易失效、在线 VLM 逐步推理延迟高的问题，提出「先决后行」的 <strong>PreNav</strong>：出发前仅调一次 LLM 为持久家具赋予目标共现先验，由 5.24M 条件扩散模型约 1 秒一次性生成搜索参考带；在线阶段完全无需调用大模型，由 <strong>Fetch 真机 + SAM 3</strong> 沿参考带快速执行检出，在 &gt;200 m² 杂乱实验室 15 次开放词汇与移位测试中成功 13 次。</p>
+          <dl class="paper-metrics" aria-label="核心实验指标">
+            <div><dt>扩散预规划耗时</dt><dd>~1.0 s</dd><span>较 TSP 教师提速 25.8×</span></div>
+            <div><dt>零样本跨尺度迁移</dt><dd>70.3% SR</dd><span>房间级训练 → 整层 Gibson</span></div>
+            <div><dt>Fetch 真机实测</dt><dd>13 / 15</dd><span>&gt;200 m² 开放词汇与移位检索</span></div>
+          </dl>
+          <div class="resources"><a href="https://arxiv.org/abs/2611.15093">arXiv</a><a href="https://arxiv.org/pdf/2611.15093">全文 PDF</a></div>
+        </div>
+        <figure class="paper-visual-wide">
+          <div class="visual-paper-frame"><img src="assets/papers/figs/prenav_fig1_pipeline.png" alt="PreNav 五阶段算法全流程" loading="lazy"></div>
+          <figcaption><strong>PreNav 框架流程</strong>：出发前单次 LLM 语义评分 → 墙体/起点/先验条件扩散去噪 → 生成有序搜索参考带 → Fetch 真机在线零大模型执行。</figcaption>
+        </figure>
+      </article>
+
+      <!-- 2. osmAG-LLM -->
+      <article id="search" class="paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">IEEE RA-L · 2026</p>
+            <span class="role-badge">第一作者</span>
+          </div>
+          <p class="lab-line">上科大 MARS Lab × 波恩大学 RPL Lab</p>
+          <p style="margin:-.25rem 0 .65rem"><a class="award-inline-badge" style="margin-left:0" href="experience.html#awards">★ ICRA 2026 Workshop Best Poster Finalist</a></p>
+          <figure class="paper-media">
+            <video controls playsinline preload="none" poster="assets/papers/osmag-llm-real.jpg" aria-label="osmAG-LLM Fetch 410 平方米真实校园目标搜索演示">
+              <source src="assets/papers/osmag-llm-real.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/papers/osmag-llm-real.mp4">下载观看</a>。
+            </video>
+            <figcaption><span class="env-pill real">Fetch 真机实测</span> 410 m² 真实校园建筑（5 功能区）：ROS 导航 + 检测/VLM 闭环确认</figcaption>
+          </figure>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2507.12753">osmAG-LLM: Zero-Shot Open-Vocabulary Object Navigation via Semantic Maps and Large Language Models Reasoning</a></h3>
+          <p class="authors" lang="en"><strong>Fujing Xie</strong>, Sören Schwertfeger, Hermann Blum</p>
+          <p class="paper-summary">针对稠密 3D 语义图体积庞大（GB 级）且物体移位即失效的痛点，提出仅 0.62–3.2 MB 的文本空间记忆 <strong>semantic-osmAG</strong>（压缩 200–460×）。在线由 LLM 两阶段粗到细推理候选房间与视点，驱动 <strong>Fetch 机器人 + ROS <code>move_base</code></strong> 逐点到位扫描，并引入 VLM 对候选检测框做二次闭环确认，未命中则自动切换备选区域。</p>
+          <dl class="paper-metrics" aria-label="核心实验指标">
+            <div><dt>空间记忆压缩</dt><dd>200–460×</dd><span>0.62–3.2 MB vs 1.49 GB</span></div>
+            <div><dt>仿真召回与路径</dt><dd>+144% / -49%</dd><span>复杂查询召回翻倍、路径减半</span></div>
+            <div><dt>410 m² Fetch 真机</dt><dd>100% / 90%</dd><span>房间召回 100%、到位率 90%</span></div>
+          </dl>
+          <div class="resources"><a href="https://arxiv.org/abs/2507.12753">arXiv</a><a href="https://arxiv.org/pdf/2507.12753">全文 PDF</a><a href="https://github.com/xiexiexiaoxiexie/osmAG-LLM">代码与数据</a></div>
+        </div>
+        <div class="objects-showcase">
+          <div class="objects-photo"><img src="assets/papers/figs/osmagllm_objects_30.jpg" alt="osmAG-LLM 410 平方米真实校园实测 30 类物品检索结果" loading="lazy"></div>
+          <div class="objects-copy">
+            <span class="stack-layer">410 m² REAL-WORLD BENCHMARK</span>
+            <h4>真实校园 5 大功能区 · 30 类目标实测结果</h4>
+            <p>覆盖会议室、机器人实验室、办公室与休息区，涵盖 FARO 扫描仪、万用表、机器狗、VR 头显、激光雷达、量杯等长尾开放词汇物体，按难度分为三组实机验证：</p>
+            <ul>
+              <li><strong>静态目标（上两行）</strong>：物体位于建图原位，直接验证空间记忆定位与导航精度；</li>
+              <li><strong>移位目标（中两行）</strong>：物体被人为搬离原位，移位恢复率 DIR 达 <strong>0.70</strong>；</li>
+              <li><strong>未建图目标（下两行）</strong>：建图阶段从未出现的新物体，完全依赖 LLM 空间常识推理搜索。</li>
+            </ul>
+            <p class="legend-note"><span class="legend-item"><span class="dot-ok"></span>蓝色：成功检出并确认</span><span class="legend-item"><span class="dot-fail"></span>红色：失败案例（均定位于微小/透明物体检测）</span></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. IROS 2025 -->
+      <article id="planning" class="paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">IEEE/RSJ IROS · 2025</p>
+            <span class="role-badge">第一作者</span>
+          </div>
+          <p class="lab-line">上科大 MARS Lab</p>
+          <figure class="paper-media">
+            <video controls playsinline preload="none" poster="assets/papers/iros-copilot-ros.jpg" aria-label="Intelligent LiDAR Navigation 双 Agent 联动 ROS move_base 跨楼层避障演示">
+              <source src="assets/papers/iros-copilot-ros.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/papers/iros-copilot-ros.mp4">下载观看</a>。
+            </video>
+            <figcaption><span class="env-pill ros">真实校园图 · ROS 栈验证</span> 6,200 m² 校园 osmAG：解析电梯检修通知，自动跨楼层重规划</figcaption>
+          </figure>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2409.08493">Intelligent LiDAR Navigation: Leveraging External Information and Semantic Maps with LLM as Copilot</a></h3>
+          <p class="authors" lang="en"><strong>Fujing Xie</strong>, Jiajie Zhang, Sören Schwertfeger</p>
+          <p class="paper-summary">不让大模型接管底层控制，而是以双 LLM Agent 作为 Copilot 协同确定性 ROS 规划器：事件监控 Agent 持续解析校园邮件公告并结合本体约束（如轮式禁走楼梯）审批路线，通道经验 Agent 记录历史门禁阻塞动态调权，审批通过后交由确定性 A* 与 ROS <code>move_base</code> 执行；在 6,200 m² 真实校园图 186 次评测中路径缩短 58%、零禁区闯入。</p>
+          <dl class="paper-metrics" aria-label="核心实验指标">
+            <div><dt>大尺度路径效率</dt><dd>-58%</dd><span>6,200 m² 校园图总路径缩短</span></div>
+            <div><dt>安全合规性</dt><dd>0 次闯入</dd><span>基线 move_base 违规 25 次</span></div>
+            <div><dt>真实事件校验</dt><dd>20 / 20</dd><span>精准解析过滤与跨楼层绕行</span></div>
+          </dl>
+          <div class="resources"><a href="https://arxiv.org/abs/2409.08493">arXiv</a><a href="https://arxiv.org/pdf/2409.08493">全文 PDF</a><a href="https://github.com/xiexiexiaoxiexie/Intelligent-LiDAR-Navigation-LLM-as-Copilot">代码与演示</a></div>
+        </div>
+        <figure class="paper-visual-wide">
+          <div class="visual-paper-frame"><img src="assets/papers/figs/iros_pipeline.png" alt="双 Agent Copilot 与 A* 及 ROS move_base 闭环架构" loading="lazy"></div>
+          <figcaption><strong>双 Agent Copilot 架构</strong>：通行经验与外部事件双 Agent 协同审批拓扑路径，显式调用确定性 <code>osmAGPathPlanner</code> 与 ROS <code>move_base</code> 闭环重规划。</figcaption>
+        </figure>
+      </article>
+
+      <!-- 4. AGLoc -->
+      <article id="localize" class="paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">IEEE RA-L · 2024</p>
+            <span class="role-badge">第一作者</span>
+          </div>
+          <p class="lab-line">上科大 MARS Lab</p>
+          <figure class="paper-media">
+            <video controls playsinline preload="none" poster="assets/papers/agloc-real.jpg" aria-label="AGLoc 64 线 Hesai 3D LiDAR 真机全局初始化与长廊定位演示">
+              <source src="assets/papers/agloc-real.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/papers/agloc-real.mp4">下载观看</a>。
+            </video>
+            <figcaption><span class="env-pill real">64 线 LiDAR 真机实测</span> 实时点云匹配 osmAG 墙体/门洞，覆盖全局定位与无特征长廊跟踪（3× 速）</figcaption>
+          </figure>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2308.05593">Robust Lifelong Indoor LiDAR Localization using the Area Graph</a></h3>
+          <p class="authors" lang="en"><strong>Fujing Xie</strong>, Sören Schwertfeger</p>
+          <p class="paper-summary">针对稠密点云随杂物变动过时及长直走廊 ICP 退化问题，提出仅依赖 <code>osmAG</code> 持久墙体与门洞的免维护 3D LiDAR 定位框架 <strong>AGLoc</strong>：通过杂物滤除实现高成功率全局初始化，结合门洞语义与 Corridorness 长廊退化自适应降采样抑制纵向漂移。以 <strong>C++ / ROS</strong> 在 64 线 Hesai LiDAR 校园实机上实现无 IMU/里程计 12.5 ms/帧 CPU 实时跟踪。</p>
+          <dl class="paper-metrics" aria-label="核心实验指标">
+            <div><dt>CPU 实时跟踪</dt><dd>12.5 ms/帧</dd><span>无 IMU/里程计，快于 AMCL</span></div>
+            <div><dt>全局初始化</dt><dd>≥98%</dd><span>6 m 半径内 1 m 精度收敛</span></div>
+            <div><dt>长廊与杂乱精度</dt><dd>0.10–0.19 m</dd><span>实机全环 ATE RMSE</span></div>
+          </dl>
+          <div class="resources"><a href="https://arxiv.org/abs/2308.05593">arXiv</a><a href="https://arxiv.org/pdf/2308.05593">全文 PDF</a><a href="https://doi.org/10.1109/LRA.2023.3334158">期刊版本</a></div>
+        </div>
+      </article>
+
+      <!-- 5. ROBIO 2024 -->
+      <article id="hierarchy" class="paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">IEEE ROBIO · 2024</p>
+            <span class="role-badge">第一作者</span>
+          </div>
+          <p class="lab-line">上科大 MARS Lab</p>
+          <figure class="paper-media">
+            <img src="assets/papers/robio-map.png" alt="上海科技大学真实校园多层 osmAG 层级拓扑地图" width="960" height="632" loading="lazy">
+            <figcaption><span class="env-pill map">真实校园层级 osmAG</span> 面向 LLM 优化的通道内联表征，连接语言推理与经典拓扑导航</figcaption>
+          </figure>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2403.08228">Empowering Robot Path Planning with Large Language Models: osmAG Map Topology &amp; Hierarchy Comprehension with LLMs</a></h3>
+          <p class="authors" lang="en"><strong>Fujing Xie</strong>, Sören Schwertfeger</p>
+          <p class="paper-summary">围绕如何让基础模型可靠读懂结构化机器人地图，提出面向 LLM 的通道内联 <code>osmAG</code> XML 表征，并构建万级合成拓扑与层级推理数据集对端侧模型 LLaMA2-7B / 13B 进行 LoRA 微调。微调后的端侧小模型拓扑规划达 95–98%（未见新布局 97%，复杂拓扑上超越 GPT-4），跨楼层层级归属理解达 99–100%。</p>
+          <dl class="paper-metrics" aria-label="核心实验指标">
+            <div><dt>微调拓扑规划</dt><dd>95–98%</dd><span>复杂拓扑超越 GPT-4</span></div>
+            <div><dt>未见布局泛化</dt><dd>97%</dd><span>未见新拓扑模板稳定泛化</span></div>
+            <div><dt>层级归属理解</dt><dd>99–100%</dd><span>跨楼层/建筑归属近乎零失误</span></div>
+          </dl>
+          <div class="resources"><a href="https://arxiv.org/abs/2403.08228">arXiv</a><a href="https://arxiv.org/pdf/2403.08228">全文 PDF</a><a href="https://github.com/xiefujing/LLM-osmAG-Comprehension">代码与数据</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="paper-group compact-group" aria-labelledby="coauthor-papers">
+      <div class="group-head">
+        <h2 id="coauthor-papers">合作研究（上科大 MARS Lab · osmAG 导航基础栈）</h2>
+        <span class="group-count">2 篇 · 2026</span>
       </div>
-    </article>
-    <article id="wifi" class="paper">
-      <div class="paper-meta">
-        <p class="venue">IEEE ROBIO · 2026</p>
-      </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2508.10144">WiFi-based Global Localization in Large-Scale Environments Leveraging Structural Priors from osmAG</a></h2>
-        <p class="authors" lang="en">Xu Ma, Jiajie Zhang, Fujing Xie, Sören Schwertfeger</p>
-        <p>WiFi 信号穿墙后会衰减。把地图中的墙体纳入传播模型，可以先估计接入点的位置，再根据机器人接收到的信号反推其位置。在一座多层建筑中，即使进入没有采集 WiFi 指纹的区域，平均定位误差仍为 3.83 米。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2508.10144">arXiv</a><a href="https://arxiv.org/pdf/2508.10144">全文 PDF</a></div>
-      </div>
-    </article>
-    <article id="nav" class="paper">
-      <div class="paper-meta">
-        <p class="venue">arXiv 预印本 · 2026</p>
-      </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2603.28271">osmAG-Nav: A Hierarchical Semantic Topometric Navigation Stack for Robust Lifelong Indoor Autonomy</a></h2>
-        <p class="authors" lang="en">Yongqi Zhang, Jiajie Zhang, Chengqian Li, Fujing Xie, Sören Schwertfeger</p>
-        <p>这套 ROS 2 导航系统把跨楼层选路与机器人身边的避障分开处理。全局规划器在通道连接图上选择路线，局部控制器只需维护机器人周围的一小块栅格地图，让导航范围扩大时的局部地图内存开销保持稳定。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2603.28271">arXiv</a><a href="https://arxiv.org/pdf/2603.28271">全文 PDF</a></div>
-      </div>
-    </article>
-    <article id="planning" class="paper">
-      <div class="paper-meta">
-        <p class="venue">IEEE/RSJ IROS · 2025</p>
-        <img src="assets/planning.webp" alt="根据通行条件改选跨楼层路线的示意图" width="480" height="270" loading="lazy">
-      </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2409.08493">Intelligent LiDAR Navigation: Leveraging External Information and Semantic Maps with LLM as Copilot</a></h2>
-        <p class="authors" lang="en">Fujing Xie, Jiajie Zhang, Sören Schwertfeger</p>
-        <p>一份电梯检修通知可以改变机器人的可行路线。系统让语言模型把通知或门禁信息与语义地图中的位置关联起来，辅助全局选路，再由 ROS 导航模块执行运动。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2409.08493">arXiv</a><a href="https://arxiv.org/pdf/2409.08493">全文 PDF</a><a href="https://github.com/xiexiexiaoxiexie/Intelligent-LiDAR-Navigation-LLM-as-Copilot">代码与演示</a></div>
-      </div>
-    </article>
-    <article id="hierarchy" class="paper">
-      <div class="paper-meta">
-        <p class="venue">IEEE ROBIO · 2024</p>
-      </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2403.08228">Empowering Robot Path Planning with Large Language Models: osmAG Map Topology &amp; Hierarchy Comprehension with LLMs</a></h2>
-        <p class="authors" lang="en">Fujing Xie, Sören Schwertfeger</p>
-        <p>如果把地图写成文字，模型能读出哪两个房间相连、哪个房间属于哪一层吗？研究用 osmAG 编码空间的连接与包含关系，通过地图问答任务评估通用语言模型，并测试小型模型经过微调后的表现。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2403.08228">arXiv</a><a href="https://arxiv.org/pdf/2403.08228">全文 PDF</a><a href="https://github.com/xiefujing/LLM-osmAG-Comprehension">代码与数据</a></div>
-      </div>
-    </article>
-    <article id="localize" class="paper">
-      <div class="paper-meta">
-        <p class="venue">IEEE Robotics and Automation Letters · Vol. 9, No. 1</p>
-        <img src="assets/localize.webp" alt="激光扫描与建筑墙面匹配的示意图" width="480" height="270" loading="lazy">
-      </div>
-      <div class="citation">
-        <h2 lang="en"><a href="https://arxiv.org/abs/2308.05593">Robust Lifelong Indoor LiDAR Localization using the Area Graph</a></h2>
-        <p class="authors" lang="en">Fujing Xie, Sören Schwertfeger</p>
-        <p>办公家具会移动，墙体和门的位置却长期稳定。该方法先从三维激光点云中过滤杂物，再将剩余观测与建筑结构匹配。在 WiFi 提供粗略初始位置后，机器人通过加权点到线匹配持续跟踪位姿。</p>
-        <div class="resources"><a href="https://arxiv.org/abs/2308.05593">arXiv</a><a href="https://arxiv.org/pdf/2308.05593">全文 PDF</a><a href="https://doi.org/10.1109/LRA.2023.3334158">期刊版本</a><a href="https://robotics.shanghaitech.edu.cn/static/videos/AreaGraphLocalization.mp4">实验视频</a></div>
-      </div>
-    </article>
+
+      <article id="nav" class="paper compact-paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">arXiv 预印本 · 2026</p>
+            <span class="role-badge muted">合作作者</span>
+          </div>
+          <p class="lab-line">ROS 2 分层执行栈 · 恒定局部内存</p>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2603.28271">osmAG-Nav: A Hierarchical Semantic Topometric Navigation Stack for Robust Lifelong Indoor Autonomy</a></h3>
+          <p class="authors" lang="en">Yongqi Zhang, Jiajie Zhang, Chengqian Li, <strong>Fujing Xie</strong>, Sören Schwertfeger</p>
+          <p class="paper-summary">面向长期室内自主的分层 ROS 2 导航执行栈：将全局跨楼层通道图选路与固定窗口局部栅格避障解耦，大尺度建筑下局部地图内存保持恒定。</p>
+          <div class="resources"><a href="https://arxiv.org/abs/2603.28271">arXiv</a><a href="https://arxiv.org/pdf/2603.28271">全文 PDF</a></div>
+        </div>
+      </article>
+
+      <article id="wifi" class="paper compact-paper">
+        <div class="paper-meta">
+          <div class="venue-row">
+            <p class="venue">IEEE ROBIO · 2026</p>
+            <span class="role-badge muted">合作作者</span>
+          </div>
+          <p class="lab-line">结构先验粗定位 · 跨楼层初始化</p>
+        </div>
+        <div class="citation">
+          <h3 lang="en"><a href="https://arxiv.org/abs/2508.10144">WiFi-based Global Localization in Large-Scale Environments Leveraging Structural Priors from osmAG</a></h3>
+          <p class="authors" lang="en">Xu Ma, Jiajie Zhang, <strong>Fujing Xie</strong>, Sören Schwertfeger</p>
+          <p class="paper-summary">将 <code>osmAG</code> 墙体穿透衰减先验融入 WiFi 信号传播模型，在多层建筑未采集指纹区域保持 <strong>3.83 m</strong> 平均定位误差，为 AGLoc 等长期定位提供低成本粗初始化。</p>
+          <div class="resources"><a href="https://arxiv.org/abs/2508.10144">arXiv</a><a href="https://arxiv.org/pdf/2508.10144">全文 PDF</a></div>
+        </div>
+      </article>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+  <footer><div class="wrap footer-inner"><span class="footer-contact">谢馥璟 · <a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a> · 微信 15018543032</span><a href="#main">回到页首</a></div></footer>
 </body>
 </html>

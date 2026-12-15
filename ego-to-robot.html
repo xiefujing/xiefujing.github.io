@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="谢馥璟（Fujing Xie）个人主页：机器人学与具身智能算法及系统研发，覆盖 VLA 后训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与长期定位。">
+  <title>谢馥璟 · 第一视角跨本体操作学习</title>
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar"><div class="wrap bar-inner">
+    <a class="brand" href="index.html">谢馥璟</a>
+    <nav aria-label="主导航"><a href="index.html">个人简介</a>
+      <a href="project-index.html" aria-current="page">工作成果</a>
+      <a href="research.html">研究论文</a>
+      <a href="experience.html">个人经历</a>
+      <a href="service.html">学术服务</a></nav>
+  </div></header>
+  <main id="main" class="wrap inner project-page ego-page" tabindex="-1">
+    <div class="project-switcher" aria-label="工作成果"><a href="project-index.html">全部工作成果</a><a href="shelf-grasping.html">前置仓抓取</a><a href="ego-to-robot.html" aria-current="page">第一视角跨本体</a><a href="projects.html">快递供包</a><a href="tea.html">茶艺</a><a href="supermimic.html">SuperMimic</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow">EGO-TO-ROBOT MANIPULATION · 2026.10–至今 · 仿真留出评测</p>
+      <h1 id="project-title">第一视角人类视频跨本体操作学习</h1>
+      <p class="project-deck">一次低成本 Meta Aria 智能眼镜录制 → 自动转化为三台异构人形机器人的物理示教 → 通过状态表示与策略优化使点云扩散策略在留出场景达到 90% 成功率。</p>
+      <p class="lead">人形灵巧手遥操作采集成本高且数据强绑定单一硬件。本工作承接并重构第一视角人类视频到 MuJoCo 物理示教管线，将 <strong>199 条 Aria 眼镜货架取罐视频</strong>按“本体无关的人手/场景测量（Steps 1–2）＋ 按本体独立拟合与物理验收（Steps 3–5）”解耦，同一批人类数据自动适配 <strong>PlanB、LINKHOU、Rex 三台异构机器人</strong>，并通过针对性的状态表示与策略优化将点云 DiT 留出成功率由 40/102 拉升至 <strong>92/102（三随机种子均值）</strong>。</p>
+      <div class="project-links">
+        <a class="primary" href="#ego-pipeline">Aria 输入与物理示教</a>
+        <a href="#ego-robots">1 套录像驱动 3 台机器人</a>
+        <a href="#ego-diagnosis">策略优化 40 → 92/102</a>
+        <a href="#ego-policies">三机策略闭环实况</a>
+      </div>
+
+      <dl class="r2s-kpis" aria-label="第一视角跨本体学习核心指标">
+        <div><dt>物理示教转化率</dt><dd>82%</dd><span>156–159 / 190 有效人类片段通过物理验收</span></div>
+        <div><dt>跨本体复利复用</dt><dd>3 台异构机</dd><span>PlanB 159 · LINKHOU 124 · Rex 152 条示教</span></div>
+        <div><dt>点云 DiT 留出提升</dt><dd>40 → 92 / 102</dd><span>PlanB 90%（3 种子 91 / 87 / 98）</span></div>
+        <div><dt>另两台机器人策略</dt><dd>71 · 73 / 102</dd><span>LINKHOU / Rex 同批人类数据独立跑通</span></div>
+      </dl>
+
+      <ol class="pipeline">
+        <li><strong>① Aria 测量</strong><span>21 点 3D 人手＋SLAM<br>MoGe 米制深度（做一次）</span></li>
+        <li><strong>② 场景重建</strong><span>首帧拟合货架与罐体<br>完全本体无关（做一次）</span></li>
+        <li><strong>③ 抓取迁移</strong><span>保留人手掌面朝向<br>按机器人重拟合指尖</span></li>
+        <li><strong>④ 运动规划</strong><span>Mink IK 机械臂求解<br>区分接近与撤离手型</span></li>
+        <li><strong>⑤ 物理验收</strong><span>MuJoCo 自由物体执行<br>仅保留真实成功轨迹</span></li>
+      </ol>
+    </section>
+
+    <section id="ego-pipeline" class="block" aria-labelledby="ego-pipe-title">
+      <div class="section-head">
+        <h2 id="ego-pipe-title">从人类第一视角录像到 MuJoCo 物理示教</h2>
+        <span class="section-sub">Steps 1–2 本体无关只做一次 · Steps 3–5 按机器人物理验收</span>
+      </div>
+      <div class="ego-wide-stack">
+        <figure class="ego-vid-card">
+          <video class="ego-v-aria" controls playsinline preload="none" poster="assets/ego/ego_aria_4panel.jpg" aria-label="Meta Aria 眼镜第一视角四联同步输入演示"><source src="assets/ego/ego_aria_4panel.mp4" type="video/mp4">请<a href="assets/ego/ego_aria_4panel.mp4">下载视频</a>。</video>
+          <figcaption><strong>人类原始输入（Meta Aria 10 Hz 实速四联）</strong><span>左起：原始鱼眼画面 → 校正图叠加 21 点 3D 人手关键点 → MoGe 米制深度图 → SLAM 俯视地图及头/腕运动轨迹。</span></figcaption>
+        </figure>
+        <figure class="ego-vid-card">
+          <video class="ego-v-pipe" controls playsinline preload="none" poster="assets/ego/ego_pipeline_exec.jpg" aria-label="重建场景中的机器人灵巧手物理抓取与放回验收演示"><source src="assets/ego/ego_pipeline_exec.mp4" type="video/mp4">请<a href="assets/ego/ego_pipeline_exec.mp4">下载视频</a>。</video>
+          <figcaption><strong>重建场景中的物理执行与验收（MuJoCo 自由物体仿真）</strong><span>按人手抓取拟合灵巧手姿态并经 Mink IK 规划，在无约束自由物体物理下完成抬起与放回才记为有效示教（修复旧箱体捏取规则致手腕翻转 53°→−6°、底盘漂移 32 cm→&lt;2 mm）。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ego-robots" class="block" aria-labelledby="ego-robots-title">
+      <div class="section-head">
+        <h2 id="ego-robots-title">一次人类录制，驱动三台异构人形机器人</h2>
+        <span class="section-sub">PlanB（159/190） · LINKHOU（124/190） · Rex（152/190）</span>
+      </div>
+      <p>同一批 199 条人类录像的测量与场景重建结果零修改直接复用：接入不同底盘、机械臂、手部安装位姿与云台头的硬件，仅需重跑抓取重拟合、运动规划与物理检查即可自动产出各自专属示教数据。</p>
+      <figure class="ego-vid-card ego-featured-vid">
+        <video class="ego-v-3r" controls playsinline preload="none" poster="assets/ego/ego_human_to_3robots.jpg" aria-label="同一人类录像驱动 PlanB、LINKHOU、Rex 三台异构机器人生成示教演示"><source src="assets/ego/ego_human_to_3robots.mp4" type="video/mp4">请<a href="assets/ego/ego_human_to_3robots.mp4">下载视频</a>。</video>
+        <figcaption><strong>同一人类片段 → 三台异构机器人同步物理示教</strong><span>左：真实人手录像；上排：三台本体各自的灵巧手抓握近景；下排：异构全身动作对比（LINKHOU 手位姿重拟合差 26 mm / 0.45 rad 并修复 IK 撤离换构型；Rex 升降躯干定高 +0.2 m 覆盖全部 199 场景）。</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="ego-diagnosis" class="block" aria-labelledby="ego-diag-title">
+      <div class="section-head">
+        <h2 id="ego-diag-title">从 40 到 92 / 102（90%）：点云扩散策略的关键提升</h2>
+        <span class="section-sub">头＋双腕点云 DiT · 三随机种子配对评测 · 零新数据实现最大跃升</span>
+      </div>
+      <div class="ego-prog-split">
+        <figure class="r2s-paper-card">
+          <div class="r2s-paper-frame"><img src="assets/ego/ego_progress.png" alt="点云扩散策略在 102 个留出场景上从 40 递进至 92 的三随机种子柱状图" loading="lazy"></div>
+          <figcaption><strong>102 个留出场景递进成果</strong>：圆点为 3 个独立训练种子，柱高为均值（<code>40 → 57.3 → 68.7 → 92.0</code>）。</figcaption>
+        </figure>
+        <div class="ego-diag-copy">
+          <h3>不靠盲目堆数据：三次精准消除状态歧义与训练噪声</h3>
+          <p>第一版点云 DiT 离线位置误差已低至 ~5 mm，闭环却仅 40/102；补充 157 条恢复片段与 1 轮 456 条 DAgger 均未提分。逐帧排查闭环失败录像后，三次定向修复推动成功率跃升至 90%：</p>
+          <ul>
+            <li><strong>① 区分撤离手型（40 → 57.3）</strong>：无记忆策略仅看 0.1 s 窗口，手张开停在罐旁时混淆“正要抓”与“刚松手”；改为差异化撤离手型后，空手返回失败 <code>10 → 0</code>。</li>
+            <li><strong>② 权重 EMA ＋ 三种子评测（57.3 → 68.7）</strong>：同份数据三次训练波动极大（66 / 42 / 64）；启用 80k 步权重 EMA 后每次运行均提升，极差由 <strong>24 缩窄至 7</strong>。</li>
+            <li><strong>③ 实测“抬升记忆”（68.7 → 92.0，零新数据）</strong>：放回原位后画面再次像“未抬起”引发循环重抓；仅向观测加入关节读数实测的“闭手最大抬升高度”（策略无法作弊，优于自控标记 v5 的 20/102），放回重抓循环 <strong>104 → 14</strong>，三随机种子达 <strong>91 / 87 / 98（均值 92）</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="demo-grid ego-compare-grid">
+        <figure class="ego-vid-card">
+          <video class="ego-v-cmp" controls playsinline preload="none" poster="assets/ego/ego_v3_vs_v4.jpg" aria-label="旧数据悬停空返与区分撤离手型后的流畅抓取对比"><source src="assets/ego/ego_v3_vs_v4.mp4" type="video/mp4">请<a href="assets/ego/ego_v3_vs_v4.mp4">下载视频</a>。</video>
+          <figcaption><strong>破局 ①：旧数据悬停空返 vs 区分撤离手型（v4）</strong><span>同一留出场景：左侧因“接近/撤离”状态歧义悬停后空手返回；右侧干脆抓起、抬升并放回。</span></figcaption>
+        </figure>
+        <figure class="ego-vid-card">
+          <video class="ego-v-cmp" controls playsinline preload="none" poster="assets/ego/ego_lift_memory.jpg" aria-label="无记忆循环重抓三次与加入实测抬升记忆一次完成对比"><source src="assets/ego/ego_lift_memory.mp4" type="video/mp4">请<a href="assets/ego/ego_lift_memory.mp4">下载视频</a>。</video>
+          <figcaption><strong>破局 ③：无记忆循环重抓 vs 实测抬升记忆（92/102）</strong><span>同一留出场景与相同采样噪声：左侧放下后连续重抓 3 次；右侧凭本体实测抬升记忆一次放稳并松手撤离。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ego-policies" class="block" aria-labelledby="ego-pol-title">
+      <div class="section-head">
+        <h2 id="ego-pol-title">三台异构机器人独立策略闭环验证</h2>
+        <span class="section-sub">PlanB 92/102 · LINKHOU 71/102 · Rex 73/102（102 留出场景 · 3 种子均值）</span>
+      </div>
+      <figure class="ego-vid-card ego-featured-vid">
+        <video class="ego-v-3pol" controls playsinline preload="none" poster="assets/ego/ego_3robots_policy.jpg" aria-label="PlanB、LINKHOU、Rex 三台异构机器人同时在留出场景运行各自点云策略"><source src="assets/ego/ego_3robots_policy.mp4" type="video/mp4">请<a href="assets/ego/ego_3robots_policy.mp4">下载视频</a>。</video>
+        <figcaption><strong>留出场景三机闭环策略实况</strong><span>相同点云 DiT 架构与训练配方，仅用同一批人类录像各自转出的示教训练：三台异构本体均仅凭头部与腕部点云自主完成抓起、抬升、放回与撤离；单模型联合训练 PlanB＋LINKHOU 亦达 76 / 62。</span></figcaption>
+      </figure>
+
+      <div class="r2s-limits-box" aria-label="实验口径与泛化分析说明">
+        <h3>评测口径与泛化瓶颈定位</h3>
+        <ul>
+          <li><strong>仿真评测与基础管线说明</strong>：基础 MuJoCo 重定向框架承接自前序团队并完成任务移植与重构；上述 <code>92 / 71 / 73</code> 均为 102 个留出人类场景的三随机种子仿真闭环均值（判定标准：罐体被抬起、直立放回货架并释放），尚未开展真机部署测试。</li>
+          <li><strong>横向偏移泛化与残差 PPO 专家对照</strong>：为提升罐体横向偏移（±3 / ±6 cm）泛化，进一步构建 172 核 CPU / 4,200 万步残差 PPO 专家，在 <code>70/70</code> 含偏移验证场景全过，但用其更干净示教训练的点云 DiT 在偏移 6 cm 时仍几乎无法抓取——借此精准定位瓶颈在于点云感知占比（目标罐仅占头部 2,048 点中的约 15 个点），而非示教数量或专家质量。</li>
+          <li><strong>后续方向</strong>：基于工作空间裁剪提升目标点云占比、为跨本体统一模型加入机器人 ID 条件输入，以及面向真机补齐邻罐与货架遮挡几何建模后开展实机验证。</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="project-next"><a href="projects.html#parcel">继续阅读：双臂灵巧手快递供包 →</a></p>
+  </main>
+  <footer><div class="wrap footer-inner"><span class="footer-contact">谢馥璟 · <a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a> · 微信 15018543032</span><a href="#main">回到页首</a></div></footer>
+</body>
+</html>

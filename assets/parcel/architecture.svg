@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="双臂灵巧手快递供包全栈系统架构与 DAgger 数据闭环图">
+  <defs>
+    <pattern id="p-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#1b2830"/>
+    </pattern>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#96d7ce"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dec48c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="420" rx="8" fill="#090d13"/>
+  <rect width="1120" height="420" rx="8" fill="url(#p-dots)"/>
+
+  <!-- Header label -->
+  <text x="32" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#dec48c" letter-spacing="1.2">END-TO-END PARCEL MANIPULATION ARCHITECTURE &amp; CLOSED-LOOP DATA FLYWHEEL</text>
+
+  <!-- Top Row: 4 main forward-pipeline boxes -->
+  <!-- Box 1: Hardware & Teleop -->
+  <g transform="translate(30, 56)">
+    <rect width="234" height="190" rx="7" fill="#0f1820" stroke="#36535c" stroke-width="1.6"/>
+    <rect width="234" height="32" rx="7" fill="#13232c"/>
+    <rect y="22" width="234" height="10" fill="#13232c"/>
+    <text x="14" y="21" font-family="ui-monospace, monospace" font-size="11" fill="#96d7ce" font-weight="700">01 · TELEOP &amp; CONTROL</text>
+    <text x="14" y="54" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#edf1ef" font-weight="700">遥操采控与单一仲裁</text>
+    <text x="14" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 外骨骼 + Manus / 手柄输入</text>
+    <text x="14" y="98" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 38D 契约：双臂 14 + 双 XHand 24</text>
+    <text x="14" y="118" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• Human / Policy READY ACK 切换</text>
+    <text x="14" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 14-DoF Ruckig (20→100 Hz)</text>
+    <rect x="14" y="154" width="206" height="24" rx="4" fill="#121e26" stroke="#28424b"/>
+    <text x="117" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#dec48c">实发 applied_action + 三路相机</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="264" y1="150" x2="296" y2="150" stroke="#96d7ce" stroke-width="2" marker-end="url(#arr-cyan)"/>
+
+  <!-- Box 2: DataProcess -->
+  <g transform="translate(302, 56)">
+    <rect width="234" height="190" rx="7" fill="#0f1820" stroke="#36535c" stroke-width="1.6"/>
+    <rect width="234" height="32" rx="7" fill="#13232c"/>
+    <rect y="22" width="234" height="10" fill="#13232c"/>
+    <text x="14" y="21" font-family="ui-monospace, monospace" font-size="11" fill="#96d7ce" font-weight="700">02 · DATAPROCESS</text>
+    <text x="14" y="54" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#edf1ef" font-weight="700">审阅清洗与控制段对齐</text>
+    <text x="14" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 三视角同步回放 + 轨迹裁剪</text>
+    <text x="14" y="98" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• ZED 双目矫正 SHA-256 校验</text>
+    <text x="14" y="118" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 多 GPU NVENC 增量原子发布</text>
+    <text x="14" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 统一壁钟因果 ZOH 不跨段采样</text>
+    <rect x="14" y="154" width="206" height="24" rx="4" fill="#121e26" stroke="#28424b"/>
+    <text x="117" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#dec48c">LeRobot v2.1 + segment_end</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="536" y1="150" x2="568" y2="150" stroke="#96d7ce" stroke-width="2" marker-end="url(#arr-cyan)"/>
+
+  <!-- Box 3: RLinf Training -->
+  <g transform="translate(574, 56)">
+    <rect width="234" height="190" rx="7" fill="#0f1820" stroke="#36535c" stroke-width="1.6"/>
+    <rect width="234" height="32" rx="7" fill="#13232c"/>
+    <rect y="22" width="234" height="10" fill="#13232c"/>
+    <text x="14" y="21" font-family="ui-monospace, monospace" font-size="11" fill="#96d7ce" font-weight="700">03 · RLINF TRAINING</text>
+    <text x="14" y="54" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#edf1ef" font-weight="700">VLA 策略与优势条件学习</text>
+    <text x="14" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• π0.5 (32 步 Flow-Matching)</text>
+    <text x="14" y="98" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 38D 关节手 &amp; 16D 二值手表示</text>
+    <text x="14" y="118" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• TT-RTC (delay = 5 / 6 / 7 步)</text>
+    <text x="14" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 无参 RECAP 契约 &amp; 双臂协作策略</text>
+    <rect x="14" y="154" width="206" height="24" rx="4" fill="#121e26" stroke="#28424b"/>
+    <text x="117" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#dec48c">FSDP 权重 → Safetensors + norm</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="808" y1="150" x2="840" y2="150" stroke="#96d7ce" stroke-width="2" marker-end="url(#arr-cyan)"/>
+
+  <!-- Box 4: RocketEngine Deployment -->
+  <g transform="translate(846, 56)">
+    <rect width="244" height="190" rx="7" fill="#0f1820" stroke="#4f7979" stroke-width="1.8"/>
+    <rect width="244" height="32" rx="7" fill="#162b30"/>
+    <rect y="22" width="244" height="10" fill="#162b30"/>
+    <text x="14" y="21" font-family="ui-monospace, monospace" font-size="11" fill="#dec48c" font-weight="700">04 · ROCKETENGINE (THOR)</text>
+    <text x="14" y="54" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#edf1ef" font-weight="700">解耦推理与实时动作调度</text>
+    <text x="14" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• Server / Client WS 强契约解耦</text>
+    <text x="14" y="98" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• Prefix / Suffix TensorRT v1 &amp; v2</text>
+    <text x="14" y="118" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 294.5 → 139.4 ms (TT ~121 ms)</text>
+    <text x="14" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#bdc8cc">• 冻结前缀物理误差 0 / 1.49e-8</text>
+    <rect x="14" y="154" width="216" height="24" rx="4" fill="#1a241b" stroke="#594b2d"/>
+    <text x="122" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#dec48c">20/25 Hz RTC → 真机闭环执行</text>
+  </g>
+
+  <!-- Bottom Return Loop: Box 5 Offline / Online DAgger Flywheel -->
+  <g transform="translate(150, 286)">
+    <rect width="820" height="106" rx="7" fill="#11191f" stroke="#66583a" stroke-width="1.6"/>
+    <text x="20" y="26" font-family="ui-monospace, monospace" font-size="11" fill="#dec48c" font-weight="700">05 · CLOSED-LOOP ROLLOUT RECORDING &amp; DAGGER DATA FLYWHEEL（失败回流闭环）</text>
+
+    <!-- Four mini stages inside feedback bar -->
+    <g transform="translate(20, 40)">
+      <rect width="182" height="50" rx="5" fill="#0d151b" stroke="#2c3e47"/>
+      <text x="10" y="21" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#edf1ef" font-weight="700">低开销 H.264 录制</text>
+      <text x="10" y="39" font-family="Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#9eaeb4">33.3 MB/min (-99.6%)</text>
+    </g>
+    <line x1="202" y1="65" x2="218" y2="65" stroke="#dec48c" stroke-width="1.6" marker-end="url(#arr-gold)"/>
+
+    <g transform="translate(222, 40)">
+      <rect width="182" height="50" rx="5" fill="#0d151b" stroke="#2c3e47"/>
+      <text x="10" y="21" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#edf1ef" font-weight="700">三帧精确失败标注</text>
+      <text x="10" y="39" font-family="Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#9eaeb4">start / failure / end</text>
+    </g>
+    <line x1="404" y1="65" x2="420" y2="65" stroke="#dec48c" stroke-width="1.6" marker-end="url(#arr-gold)"/>
+
+    <g transform="translate(424, 40)">
+      <rect width="182" height="50" rx="5" fill="#0d151b" stroke="#2c3e47"/>
+      <text x="10" y="21" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#edf1ef" font-weight="700">状态回放与平滑接管</text>
+      <text x="10" y="39" font-family="Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#9eaeb4">Exo 增量零点 + RAW 采</text>
+    </g>
+    <line x1="606" y1="65" x2="622" y2="65" stroke="#dec48c" stroke-width="1.6" marker-end="url(#arr-gold)"/>
+
+    <g transform="translate(626, 40)">
+      <rect width="174" height="50" rx="5" fill="#0d151b" stroke="#2c3e47"/>
+      <text x="10" y="21" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#edf1ef" font-weight="700">纯专家窗口回流</text>
+      <text x="10" y="39" font-family="Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#9eaeb4">[expert_start, end)</text>
+    </g>
+  </g>
+
+  <!-- Loop arrows: RocketEngine -> DAgger -> DataProcess/RLinf -->
+  <path d="M 1018,246 L 1018,339 L 976,339" fill="none" stroke="#dec48c" stroke-width="2" marker-end="url(#arr-gold)"/>
+  <path d="M 150,339 L 82,339 L 82,252" fill="none" stroke="#dec48c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-gold)"/>
+  <path d="M 690,286 L 690,252" fill="none" stroke="#dec48c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-gold)"/>
+</svg>

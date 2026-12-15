@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="osmAG 层级拓扑语义地图与 LLM 空间理解示意图">
+  <defs>
+    <pattern id="dots-r" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#1e2c35"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="#090d13"/>
+  <rect width="960" height="540" fill="url(#dots-r)"/>
+
+  <!-- Left: Hierarchical Tree (Building -> Floor -> Room) -->
+  <g stroke="#3f5d66" stroke-width="2" fill="none">
+    <!-- Building to Floors -->
+    <path d="M 244,132 L 154,218"/>
+    <path d="M 244,132 L 334,218"/>
+    <!-- Floor 1 to Rooms -->
+    <path d="M 154,248 L 106,336"/>
+    <path d="M 154,248 L 202,336"/>
+    <!-- Floor 2 to Rooms -->
+    <path d="M 334,248 L 296,336"/>
+    <path d="M 334,248 L 386,336"/>
+  </g>
+
+  <!-- Active hierarchy highlight -->
+  <path d="M 244,132 L 334,218 M 334,248 L 386,336" stroke="#dec48c" stroke-width="2.6" stroke-opacity="0.8"/>
+
+  <!-- Tree Nodes -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" text-anchor="middle">
+    <!-- Root -->
+    <rect x="176" y="92" width="136" height="40" rx="6" fill="#13232c" stroke="#dec48c" stroke-width="2"/>
+    <text x="244" y="117" fill="#edf1ef">Building</text>
+    <!-- Floors -->
+    <rect x="104" y="218" width="100" height="34" rx="6" fill="#101e26" stroke="#4f6c74" stroke-width="1.8"/>
+    <text x="154" y="240" fill="#bdc8cc">Floor 1</text>
+    <rect x="284" y="218" width="100" height="34" rx="6" fill="#13232c" stroke="#dec48c" stroke-width="1.8"/>
+    <text x="334" y="240" fill="#edf1ef">Floor 2</text>
+    <!-- Rooms -->
+    <rect x="64" y="336" width="84" height="32" rx="5" fill="#101e26" stroke="#39535b" stroke-width="1.6"/>
+    <text x="106" y="357" fill="#9eaeb4">1d-101</text>
+    <rect x="160" y="336" width="84" height="32" rx="5" fill="#101e26" stroke="#39535b" stroke-width="1.6"/>
+    <text x="202" y="357" fill="#9eaeb4">1d-104</text>
+    <rect x="254" y="336" width="84" height="32" rx="5" fill="#101e26" stroke="#39535b" stroke-width="1.6"/>
+    <text x="296" y="357" fill="#9eaeb4">2e-202</text>
+    <rect x="344" y="336" width="84" height="32" rx="5" fill="#13292d" stroke="#96d7ce" stroke-width="2"/>
+    <text x="386" y="357" fill="#96d7ce">2e-208</text>
+  </g>
+
+  <!-- Connector arrow to Topological Graph -->
+  <path d="M 448,270 L 502,270" stroke="#4f6c74" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="502,265 512,270 502,275" fill="#4f6c74"/>
+
+  <!-- Right: Topological Connectivity Graph + XML Tag Box -->
+  <rect x="530" y="92" width="356" height="230" rx="8" fill="#0d1820" stroke="#2d424a" stroke-width="2"/>
+
+  <!-- Graph edges -->
+  <g stroke="#3c5a63" stroke-width="2.2">
+    <line x1="590" y1="158" x2="704" y2="148"/>
+    <line x1="590" y1="158" x2="624" y2="262"/>
+    <line x1="704" y1="148" x2="718" y2="254"/>
+    <line x1="704" y1="148" x2="824" y2="162"/>
+    <line x1="624" y1="262" x2="718" y2="254"/>
+    <line x1="718" y1="254" x2="824" y2="264"/>
+  </g>
+
+  <!-- Highlighted shortest topological path -->
+  <polyline points="590,158 704,148 718,254 824,264" fill="none" stroke="#96d7ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Graph nodes -->
+  <g>
+    <circle cx="590" cy="158" r="11" fill="#96d7ce"/>
+    <circle cx="590" cy="158" r="18" fill="none" stroke="#96d7ce" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="704" cy="148" r="8" fill="#090d13" stroke="#96d7ce" stroke-width="2.5"/>
+    <circle cx="624" cy="262" r="7" fill="#13232c" stroke="#4f6c74" stroke-width="2"/>
+    <circle cx="718" cy="254" r="8" fill="#090d13" stroke="#96d7ce" stroke-width="2.5"/>
+    <circle cx="824" cy="162" r="7" fill="#13232c" stroke="#4f6c74" stroke-width="2"/>
+    <circle cx="824" cy="264" r="10.5" fill="#dec48c"/>
+    <circle cx="824" cy="264" r="19" fill="none" stroke="#dec48c" stroke-opacity="0.45" stroke-width="1.6"/>
+  </g>
+
+  <!-- XML snippet card at bottom right -->
+  <rect x="530" y="346" width="356" height="104" rx="7" fill="#0e171e" stroke="#2f4951" stroke-width="1.6"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5">
+    <text x="550" y="376" fill="#7da7a3">&lt;way id="-134173" type="area"&gt;</text>
+    <text x="568" y="402" fill="#dec48c">&lt;tag k="name" v="2e-208"/&gt;</text>
+    <text x="568" y="428" fill="#96d7ce">&lt;tag k="connected_room" v="2e-202"/&gt;</text>
+  </g>
+
+  <!-- Bottom left subtle caption tag -->
+  <rect x="64" y="404" width="364" height="46" rx="6" fill="#0e171e" stroke="#283a42" stroke-width="1.4"/>
+  <text x="246" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#9eaeb4" text-anchor="middle">osmAG XML  ·  LoRA Fine-Tuned LLaMA2</text>
+</svg>

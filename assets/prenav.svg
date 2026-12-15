@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="PreNav 持久家具先验与条件扩散搜索带示意图">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#1e2c35"/>
+    </pattern>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dec48c" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#dec48c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#dec48c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dec48c" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#dec48c" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#dec48c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="startGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#96d7ce" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#96d7ce" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#96d7ce" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#76cbbd" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#dec48c" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#090d13"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Floorplan rooms (matching search.webp / localize.webp palette) -->
+  <g stroke="#4f6c74" stroke-width="3.2" fill="#0f1e26">
+    <!-- Top rooms -->
+    <rect x="104" y="88" width="240" height="130"/>
+    <rect x="344" y="88" width="268" height="130"/>
+    <rect x="612" y="88" width="244" height="130"/>
+    <!-- Corridor -->
+    <rect x="104" y="218" width="752" height="106" fill="#0b151c"/>
+    <!-- Bottom rooms -->
+    <rect x="104" y="324" width="266" height="130"/>
+    <rect x="370" y="324" width="250" height="130"/>
+    <rect x="620" y="324" width="236" height="130"/>
+  </g>
+
+  <!-- Door passages (cutouts) -->
+  <g stroke="#0b151c" stroke-width="5">
+    <line x1="252" y1="218" x2="294" y2="218"/>
+    <line x1="454" y1="218" x2="496" y2="218"/>
+    <line x1="680" y1="218" x2="722" y2="218"/>
+    <line x1="224" y1="324" x2="266" y2="324"/>
+    <line x1="472" y1="324" x2="514" y2="324"/>
+    <line x1="704" y1="324" x2="746" y2="324"/>
+  </g>
+
+  <!-- LLM spatial co-occurrence prior heatmaps over high-score persistent furniture -->
+  <ellipse cx="476" cy="144" rx="108" ry="64" fill="url(#glow2)"/>
+  <ellipse cx="748" cy="148" rx="112" ry="68" fill="url(#glow1)"/>
+  <ellipse cx="508" cy="392" rx="92" ry="56" fill="url(#glow2)"/>
+
+  <!-- Persistent furniture boxes -->
+  <g stroke="#39535b" stroke-width="2" fill="#162933">
+    <!-- Low-score furniture -->
+    <rect x="128" y="112" width="76" height="44" rx="5"/>
+    <rect x="132" y="376" width="96" height="50" rx="5"/>
+    <rect x="752" y="376" width="78" height="48" rx="5"/>
+  </g>
+  <!-- High-score furniture (highlighted gold outline) -->
+  <g stroke="#dec48c" stroke-width="2.2" fill="#232c2c" fill-opacity="0.85">
+    <rect x="424" y="116" width="104" height="48" rx="5"/>
+    <rect x="692" y="112" width="128" height="52" rx="5"/>
+    <rect x="456" y="366" width="104" height="50" rx="5"/>
+  </g>
+
+  <!-- Diffusion-generated adaptive search band (widens over high-scoring furniture) -->
+  <path d="M 192,256
+           C 268,256 320,252 384,250
+           C 424,249 448,220 448,184
+           C 448,142 524,132 544,174
+           C 554,200 546,238 564,254
+           C 608,254 646,246 664,208
+           C 684,158 776,120 808,162
+           C 828,188 798,236 742,248
+           C 686,260 666,282 612,286
+           C 562,290 544,332 552,374
+           C 560,414 484,426 462,388
+           C 444,358 468,314 446,294
+           C 386,290 278,290 192,286 Z"
+        fill="url(#bandGrad)" stroke="#76cbbd" stroke-opacity="0.48" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+  <!-- Ordered diffusion centerline -->
+  <path d="M 196,271
+           L 382,271
+           C 444,271 472,248 476,196
+           C 478,170 496,170 502,198
+           C 510,248 538,268 594,268
+           C 656,268 686,246 704,196
+           C 718,162 752,158 766,180
+           C 778,200 752,226 702,246"
+        fill="none" stroke="#96d7ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Secondary search branch dashed -->
+  <path d="M 594,268 C 536,272 504,302 504,366"
+        fill="none" stroke="#96d7ce" stroke-opacity="0.65" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- Sampled viewpoints along centerline -->
+  <g fill="#090d13" stroke="#96d7ce" stroke-width="2.2">
+    <circle cx="476" cy="196" r="6"/>
+    <circle cx="504" cy="366" r="6"/>
+    <circle cx="704" cy="196" r="6"/>
+  </g>
+
+  <!-- Start pose node -->
+  <circle cx="196" cy="271" r="24" fill="url(#startGlow)"/>
+  <circle cx="196" cy="271" r="14" fill="none" stroke="#96d7ce" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="196" cy="271" r="8.5" fill="#96d7ce"/>
+
+  <!-- Target detected online -->
+  <g>
+    <circle cx="766" cy="172" r="32" fill="none" stroke="#dec48c" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle cx="766" cy="172" r="20" fill="none" stroke="#dec48c" stroke-opacity="0.55" stroke-width="1.8"/>
+    <circle cx="766" cy="172" r="9.5" fill="#dec48c"/>
+  </g>
+</svg>

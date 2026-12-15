@@ -4,35 +4,177 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
-  <title>具身智能与机器人导航 · 个人经历</title>
+  <meta name="description" content="谢馥璟（Fujing Xie）个人主页：机器人学与具身智能算法及系统研发，覆盖 VLA 后训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与长期定位。">
+  <title>谢馥璟 · 个人经历</title>
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar"><div class="wrap bar-inner">
-    <a class="brand" href="index.html">具身智能与导航</a>
+    <a class="brand" href="index.html">谢馥璟</a>
     <nav aria-label="主导航"><a href="index.html">个人简介</a>
-      <a href="project-index.html">机器人项目</a>
+      <a href="project-index.html">工作成果</a>
       <a href="research.html">研究论文</a>
       <a href="experience.html" aria-current="page">个人经历</a>
-      <a href="service.html">专利与学术服务</a></nav>
+      <a href="service.html">学术服务</a></nav>
   </div></header>
   <main id="main" class="wrap inner" tabindex="-1"><h1>个人经历</h1>
     <section class="block first"><h2>工作经历</h2><ol class="timeline long">
-      <li class="event"><span class="year">2026.06<br>至今</span><div><h3>具身智能机器人公司</h3><p>从事机器人学习与系统研发。2026.07–2026.11 参与快递供包项目，工作覆盖双臂灵巧手遥操作、三相机数据处理、策略训练适配、真机推理与人工接管数据回流。</p><p>2026 年 11 月起，开展前置仓 Mask 引导抓取，推进 Agent 辅助仿真重建、DiT 数据训练与真机迁移，以及 π0.5 四图输入。 <a href="shelf-grasping.html">前置仓项目</a></p><p>探索 SuperMimic 在灵猴轮式双臂平台上的适配：完成模型转换、动作重定向、舵轮控制与仿真训练，并按源动作划分进行留出评测。 <a href="supermimic.html">轮式 SuperMimic</a></p><p>参与茶艺长程任务的数据整理、DINOv3 策略部署与 DAgger 纠正闭环，并完成 PICO＋MANUS＋SONIC 驱动 G1 的联合仿真遥操。 <a href="tea.html">茶艺</a> · <a href="g1-teleop.html">G1 遥操</a></p><p>早期工作覆盖货架 QR / AprilTag 场景图、机器人地图对齐与位姿查询，以及 MANUS→XHand Pro 遥操作、UMI→天机臂＋XHand 动作重定向。 <a href="scenegraph.html">场景图</a> · <a href="retargeting.html">灵巧手与重定向</a></p><p>项目团队单脑翻包裹阶段验收最高达到 1300+ 件/小时（2026 年 10 月工作汇报）。 <a href="projects.html#parcel">项目与演示</a></p></div></li>
-      <li class="event"><span class="year">2022</span><div><h3>算法工程师 · 机器人感知实习</h3><p>基于 LIO-SAM 搭建无人机激光雷达 SLAM 系统，针对沿河飞行等复杂场景改进建图与定位。</p></div></li>
-      <li class="event"><span class="year">2019–2020</span><div><h3>算法工程师 · 自动驾驶定位</h3><p>融合航位推算与视觉定位数据，并开发图像与高精地图匹配的纵向定位算法。</p></div></li>
-      <li class="event"><span class="year">2015–2018</span><div><h3>产品工程师 · 汽车工程</h3><p>先后从事开闭件和车身产品开发。</p></div></li>
+      <li class="event"><span class="year">2026.06<br>至今</span><div><h3>RoboScience · 具身智能算法工程师（全职）</h3><p>负责双臂灵巧手操作、VLA 策略训练与后训练、跨本体操作学习及 Real2Sim2Real 等具身智能算法研发与真机系统落地，先后参与前置仓双臂抓取、高节拍快递供包、长程茶艺、轮式全身动作跟踪、人形遥操作与三维货架场景图等核心项目。 <a href="project-index.html">查看全部工作成果</a></p></div></li>
+      <li class="event"><span class="year">2022</span><div><h3>SLAM算法工程师（实习）</h3><p>基于 LIO-SAM 搭建无人机多传感器激光雷达 SLAM 软硬件系统，针对沿河飞行等复杂退化场景改进室外建图与定位表现。 <a href="#stereye">查看项目详情</a></p></div></li>
+      <li class="event"><span class="year">2020.11<br>2021.07</span><div><h3>上海科技大学 <a href="https://robotics.shanghaitech.edu.cn/">MARS 实验室</a> · 研究助理（RA，全职）</h3><p>担任移动自主机器人系统实验室研究助理，参与自主移动机器人平台搭建与感知导航前期研究，2021.07 正式入学攻读学位。</p></div></li>
+      <li class="event"><span class="year">2019.04<br>2020.03</span><div><h3>自动驾驶定位算法工程师（全职）</h3><p>负责自动驾驶高精度定位算法研发，开发航位推算（DR）与视觉定位融合算法，以及图像与高精地图匹配的纵向定位算法。</p></div></li>
+      <li class="event"><span class="year">2017.11<br>2018.08</span><div><h3>大疆创新 · 车身与开闭件产品工程师（全职）</h3><p>负责车身与开闭件结构设计与产品工程研发。</p></div></li>
+      <li class="event"><span class="year">2015.09<br>2017.11</span><div><h3>吉利汽车研究院 · 开闭件产品工程师（全职）</h3><p>负责整车开闭件结构设计与工程开发。</p></div></li>
     </ol></section>
     <section class="block"><h2>教育与交流</h2><ol class="timeline long">
-      <li class="event"><span class="year">博士</span><div><h3>电子信息</h3><p>研究方向包括机器人定位、语义地图以及大语言模型在导航中的应用。</p></div></li>
-      <li class="event"><span class="year">访问研究</span><div><h3>机器人感知与学习</h3><p>在德国开展学术交流，研究开放词汇物体导航与扩散模型路径规划。</p></div></li>
-      <li class="event"><span class="year">学士</span><div><h3>车辆工程</h3><p>参与节能车团队电控开发，负责编写主控芯片程序并培训新成员。</p></div></li>
+      <li class="event"><span class="year">2021.07<br>2026.06</span><div><h3>电子信息博士 · 上海科技大学 <a href="https://robotics.shanghaitech.edu.cn/">MARS 实验室</a></h3><p>面向大尺度半静态真实建筑，摒弃纯模拟端到端动作预测范式，聚焦 <strong>Agentic Robotics</strong> 分层导航（osmAG 空间记忆、多 Agent 外部事件编排与确定性 A*/ROS 工具调用）及无里程计 3D LiDAR 长期定位，并在 Fetch 与 64 线 LiDAR 实机及自研建图与校园移动机器人上完成系统落地。</p></div></li>
+      <li class="event"><span class="year">2025.09<br>2026.01</span><div><h3>访问学者 · 德国波恩大学 <a href="https://rpl.uni-bonn.de/">RPL 实验室</a></h3><p>与波恩大学 RPL 实验室合作开展半静态环境下的零样本开放词汇目标导航研究，完成基于轻量层级空间记忆的 <a href="research.html#search">osmAG-LLM</a>（IEEE RA-L 2026）与基于扩散模型生成搜索参考路径的 <a href="research.html#diffusion">PreNav</a>（Submitted to IEEE RA-L）两项工作，并在 Fetch 真机上完成闭环验证。</p></div></li>
+      <li class="event"><span class="year">2011.09<br>2015.06</span><div><h3>车辆工程学士 · 吉林大学</h3><p>参与节能车团队电控开发，负责编写主控芯片程序并培训新成员。</p></div></li>
     </ol></section>
-    <section class="block narrow"><h2>机器人工程实践</h2><h3>校园自主移动机器人</h3><p>负责两代移动机器人平台的搭建与部署，覆盖硬件选型、ROS 驱动和上层导航模块集成，用于室内长期自主运行。</p><h3>农业移动平台</h3><p>搭建首版硬件，随后升级第二代平台以提高运行速度，并将软件组件集成到 ROS。</p></section>
+    <section id="awards" class="block eng-section" aria-labelledby="awards-title">
+      <div class="section-head">
+        <h2 id="awards-title">国际竞赛与学术荣誉</h2>
+        <span class="eng-sub">ICRA 2026 · Vienna, Austria</span>
+      </div>
+
+      <article class="eng-card award-feature">
+        <div class="eng-card-head">
+          <div>
+            <p class="eyebrow">2026.06 · IEEE RAS / RoboCup Rescue 赛制 · Team Star Explorer（上海科技大学）</p>
+            <h3>ICRA 2026 腿足机器人挑战赛（Legged Robot Challenges）三项国际奖项</h3>
+          </div>
+          <div class="award-pills">
+            <span class="award-pill gold">3rd Place Overall</span>
+            <span class="award-pill">Best in Class: Mobility</span>
+            <span class="award-pill">Best in Class: Autonomy</span>
+          </div>
+        </div>
+        <p class="eng-lead">代表上海科技大学 <strong>Star Explorer</strong> 团队赴维也纳参加 ICRA 2026 国际腿足机器人挑战赛，在复杂交叉斜坡越障（Mobility）与非结构化地形自主导航巡检（Autonomy）双维度斩获单项最佳，并获总成绩第三名。</p>
+        <div class="award-media-split">
+          <figure class="eng-video">
+            <video controls playsinline preload="none" poster="assets/engineering/icra2026-legged-highlight.jpg" aria-label="ICRA 2026 腿足机器人挑战赛真机赛场高光演示">
+              <source src="assets/engineering/icra2026-legged-highlight.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/engineering/icra2026-legged-highlight.mp4">下载观看</a>。
+            </video>
+            <figcaption><span class="env-pill real">ICRA 2026 赛场真机</span> 四足 + 机械臂真机在交叉斜坡复杂地形中完成全程自主导航与目标区到位（58 秒自主导航精剪）</figcaption>
+          </figure>
+          <div class="cert-grid-3" aria-label="ICRA 2026 竞赛官方证书">
+            <figure class="cert-card">
+              <img src="assets/engineering/cert-icra2026-3rd.jpg" alt="IEEE RAS ICRA 2026 3rd Place Overall 证书" loading="lazy">
+              <figcaption>3rd Place Overall</figcaption>
+            </figure>
+            <figure class="cert-card">
+              <img src="assets/engineering/cert-icra2026-mobility.jpg" alt="IEEE RAS ICRA 2026 Best in Class Mobility 证书" loading="lazy">
+              <figcaption>Best in Class: Mobility</figcaption>
+            </figure>
+            <figure class="cert-card">
+              <img src="assets/engineering/cert-icra2026-autonomy.jpg" alt="IEEE RAS ICRA 2026 Best in Class Autonomy 证书" loading="lazy">
+              <figcaption>Best in Class: Autonomy</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="eng-card poster-award">
+        <div class="poster-split">
+          <div>
+            <p class="eyebrow">2026.06.05 · ICRA 2026 Workshop · Vienna</p>
+            <h3>Best Poster Finalist — Robots Meet Prior Maps Workshop</h3>
+            <p class="eng-lead">凭借面向半静态真实建筑的轻量空间记忆导航工作 <a href="research.html#search"><strong>osmAG-LLM</strong></a>，入选 ICRA 2026 专题研讨会 <em>“Robots Meet Prior Maps: Leveraging Geometric and Semantic Priors for Real-World Robot Autonomy”</em> <strong>Best Poster Finalist</strong>（获奖作者：Fujing Xie, Sören Schwertfeger, Hermann Blum）。</p>
+            <div class="resources"><a href="research.html#search">查看 osmAG-LLM 论文与 410 m² Fetch 真机演示 →</a></div>
+          </div>
+          <figure class="cert-card poster-cert">
+            <img src="assets/engineering/cert-icra2026-best-poster.jpg" alt="ICRA 2026 Workshop Best Poster Finalist 官方证书" loading="lazy">
+            <figcaption>ICRA 2026 Workshop Best Poster Finalist 官方证书（2026.06.05 · 维也纳）</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="engineering" class="block eng-section" aria-labelledby="eng-title">
+      <div class="section-head">
+        <h2 id="eng-title">真机硬件与机器人系统工程实践</h2>
+        <span class="eng-sub">无人机 LiDAR SLAM · 农业移动操作 · 三维建图与校园自主机器人</span>
+      </div>
+
+      <article id="stereye" class="eng-card">
+        <div class="eng-card-head">
+          <div>
+            <p class="eyebrow">2022.06–2022.09 · Stereye（岱悟智能）实习 · 无人机机载 LiDAR SLAM</p>
+            <h3>无人机多传感器 LiDAR SLAM 软硬件系统与室外建图定位</h3>
+          </div>
+          <span class="env-pill real">真机吊舱 &amp; 实时 SLAM</span>
+        </div>
+        <p class="eng-lead">基于 <strong>LIO-SAM</strong> 研发无人机激光雷达 SLAM 软硬件系统，针对沿河飞行等弱几何/水面反射退化场景改进建图与定位精度。完成 <strong>DJI Onboard SDK + Ouster 3D LiDAR (2048×10) + Xsens MTi IMU + 北云 Bynav A1-3H 双天线 RTK GNSS/INS + Sony A6000</strong> 的机载吊舱装配、多传感器时钟同步与 ROS 全链路采控集成。</p>
+        <div class="eng-grid-3">
+          <figure class="media-tile">
+            <div class="tile-frame"><img src="assets/engineering/stereye-uav-rig.jpg" alt="无人机多传感器吊舱装配实拍：Ouster 3D LiDAR、Xsens MTi IMU 与北云 Bynav A1-3H RTK 板卡" loading="lazy"></div>
+            <figcaption><strong>无人机多传感器吊舱实拍</strong>：碳纤维支架刚性集成 Ouster 3D LiDAR、橙色 Xsens MTi IMU 与铝轨内双天线 Bynav A1-3H RTK/INS 板卡。</figcaption>
+          </figure>
+          <figure class="media-tile">
+            <div class="tile-frame"><img src="assets/engineering/stereye-cloud-building.jpg" alt="约 100 米尺度建筑群 3D LiDAR 点云实测图" loading="lazy"></div>
+            <figcaption><strong>大尺度建筑群 3D 点云实测</strong>：雷达扫描与建图调试结果。</figcaption>
+          </figure>
+          <figure class="media-tile">
+            <video controls playsinline preload="none" poster="assets/engineering/stereye-polar-slam.jpg" aria-label="Stereye Polar 实时 3D 激光 SLAM 点云扫描演示">
+              <source src="assets/engineering/stereye-polar-slam.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/engineering/stereye-polar-slam.mp4">下载观看</a>。
+            </video>
+            <figcaption><strong>Stereye Polar 实时激光 SLAM 演示</strong>（28 秒）：高密度实时彩色 3D 点云建图、同步第一视角与俯视轨迹小图。</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="cotton" class="eng-card">
+        <div class="eng-card-head">
+          <div>
+            <p class="eyebrow">2021.04–2021.11 · 上海科技大学 MARS Lab · 农业移动操作</p>
+            <h3>田间自主采棉移动操作机器人（两代硬件与 ROS 集成）</h3>
+          </div>
+          <span class="env-pill real">真实棉田作业</span>
+        </div>
+        <div class="eng-split-2">
+          <div>
+            <p class="eng-lead">负责第一代采棉移动操作机器人的整机硬件设计与搭建，并迭代升级响应更快的第二代高速机械臂与末端吸棉执行器；完成 RGB-D 视觉棉花定位、三维点云障碍建模、机械臂路径规划与全套软件模块的 <strong>ROS</strong> 集成调优，赴真实户外棉田完成全自主行驶与采摘验证。</p>
+            <ul class="eng-bullets">
+              <li><strong>硬件自研迭代</strong>：从零完成底盘载荷布局、末端吸棉机构装配与二代高速机械臂升级。</li>
+              <li><strong>感知-规划闭环</strong>：RGB-D 深度点云实时检测棉桃三维坐标，经 ROS 运动规划驱动机械臂连续采收。</li>
+            </ul>
+          </div>
+          <figure class="eng-video">
+            <video controls playsinline preload="none" poster="assets/engineering/cotton-robot-2021.jpg" aria-label="农业采棉移动操作机器人真实棉田自主采摘演示">
+              <source src="assets/engineering/cotton-robot-2021.mp4" type="video/mp4">
+              浏览器不支持视频，请<a href="assets/engineering/cotton-robot-2021.mp4">下载观看</a>。
+            </video>
+            <figcaption><span class="env-pill real">户外棉田实拍</span> 田间自主行进、RGB-D 棉花三维点云识别、机械臂规划与末端吸棉采摘全流程（1 分 47 秒）</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="campus-robots" class="eng-card">
+        <div class="eng-card-head">
+          <div>
+            <p class="eyebrow">2021.11–2023.06 · 上海科技大学 MARS Lab · 移动机器人平台搭建</p>
+            <h3>三维建图机器人与校园自主移动机器人平台</h3>
+          </div>
+          <span class="env-pill real">自研真机平台</span>
+        </div>
+        <p class="eng-lead">主导实验室建图与自主导航两套移动机器人平台的整机搭建与部署——覆盖多传感器（3D LiDAR、360° 双鱼眼、深度相机、旋转交互屏）硬件选型、机械结构与电气集成、外参标定、ROS 底层驱动以及 <code>osmAG</code> 长期定位与导航栈落地。</p>
+        <div class="eng-grid-2">
+          <figure class="media-tile">
+            <div class="tile-frame"><img src="assets/engineering/campus-robot-gen1.jpg" alt="MARS Lab 三维建图机器人 Mapping Robot" loading="lazy"></div>
+            <figcaption><strong>三维建图机器人（Mapping Robot）</strong>：基于 Clearpath Husky A200 平台搭建，集成多线 3D 激光雷达、多视角视觉与机载算力，用于大尺度室内外三维点云建图与数据采集。</figcaption>
+          </figure>
+          <figure class="media-tile">
+            <div class="tile-frame"><img src="assets/engineering/campus-robot-gen2.jpg" alt="MARS Lab 校园自主移动机器人" loading="lazy"></div>
+            <figcaption><strong>校园自主移动机器人</strong>：基于 AgileX Hunter SE 平台搭建，集成 64 线 Hesai 3D LiDAR、360° 全景双鱼眼、旋转交互屏与 AprilTag 自动回充底座，支撑 AGLoc 与校园长期自主导航落地。</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+  <footer><div class="wrap footer-inner"><span class="footer-contact">谢馥璟 · <a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a> · 微信 15018543032</span><a href="#main">回到页首</a></div></footer>
 </body>
 </html>

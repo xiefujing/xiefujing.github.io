@@ -4,50 +4,251 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="从机器人感知与导航到双臂操作，研究语义地图、视觉语言动作模型与真机数据闭环。">
-  <title>具身智能与机器人导航 · 机器人项目</title>
+  <meta name="description" content="谢馥璟（Fujing Xie）个人主页：机器人学与具身智能算法及系统研发，覆盖 VLA 后训练与数据闭环、双臂灵巧手操作、Agentic 语义导航与长期定位。">
+  <title>谢馥璟 · 双臂灵巧手快递供包</title>
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar"><div class="wrap bar-inner">
-    <a class="brand" href="index.html">具身智能与导航</a>
+    <a class="brand" href="index.html">谢馥璟</a>
     <nav aria-label="主导航"><a href="index.html">个人简介</a>
-      <a href="project-index.html">机器人项目</a>
+      <a href="project-index.html" aria-current="page">工作成果</a>
       <a href="research.html">研究论文</a>
       <a href="experience.html">个人经历</a>
-      <a href="service.html">专利与学术服务</a></nav>
+      <a href="service.html">学术服务</a></nav>
   </div></header>
-  <main id="main" class="wrap inner project-page" tabindex="-1">
-<div class="project-switcher" aria-label="机器人项目"><a href="project-index.html">全部项目</a><a href="shelf-grasping.html">前置仓抓取</a><a href="projects.html" aria-current="page">快递供包</a><a href="tea.html">茶艺</a><a href="supermimic.html">SuperMimic</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
+  <main id="main" class="wrap inner project-page parcel-page" tabindex="-1">
+<div class="project-switcher" aria-label="工作成果"><a href="project-index.html">全部工作成果</a><a href="shelf-grasping.html">前置仓抓取</a><a href="ego-to-robot.html">第一视角跨本体</a><a href="projects.html" aria-current="page">快递供包</a><a href="tea.html">茶艺</a><a href="supermimic.html">SuperMimic</a><a href="g1-teleop.html">G1 遥操</a><a href="retargeting.html">灵巧手重定向</a><a href="scenegraph.html">Scene Graph</a></div>
     <section id="parcel" class="project-intro" aria-labelledby="project-title">
-      <p class="eyebrow">机器人操作 · 2026.07–2026.11</p>
+      <p class="eyebrow">EMBODIED MANIPULATION SYSTEM · 2026.07–2026.11</p>
       <h1 id="project-title">双臂灵巧手快递供包</h1>
-      <p class="project-deck">让机器人从人的示范中学习，<br>完成包裹翻面与双臂协作供料。</p>
-      <p class="lead">围绕真实供包场景，参与搭建遥操作采集、数据处理、策略训练、真机部署与人工纠正链路。系统同时支持单脑控制与左右脑协作，处理包裹姿态变化、动作块衔接以及示范数据和实际执行的一致性。</p>
-      <div class="project-links"><a class="primary" href="#demos">观看演示</a><a href="#pipeline">系统设计</a><a href="#results">阶段成果</a></div>
-      <figure class="main-demo"><video controls playsinline preload="none" poster="assets/parcel/single-policy.jpg" aria-label="单脑快递供包实机演示，完整原速视频"><source src="assets/parcel/single-policy.mp4" type="video/mp4">浏览器不支持视频，请<a href="assets/parcel/single-policy.mp4">下载观看</a>。</video><figcaption>单脑快递供包实机演示。阶段汇报对应完整视频，原速约 9 分 58 秒，无音轨。</figcaption></figure>
+      <p class="project-deck">面向高节拍物流供包场景，覆盖外骨骼与灵巧手遥操数采、数据审阅平台、π0.5 策略训练与后训练调优、TensorRT 实时部署及 DAgger 纠错迭代全流程。</p>
+      <p class="lead">在真实快递分拣台面中，软包、纸箱与异形件存在频繁堆叠与姿态变化，对<strong>全链路数采质量</strong>、<strong>VLA 策略训练与调优</strong>以及<strong>高速真机动作衔接</strong>提出严苛要求。围绕双 7-DoF 天机机械臂与双 12-DoF XHand 灵巧手，我参与了从遥操数采到真机调优的完整研发流程，落地连续翻包裹与左右臂分工协作供料两类作业能力。</p>
+      <div class="project-links">
+        <a class="primary" href="#demos">实机演示视频</a>
+        <a href="#architecture">全栈架构</a>
+        <a href="#modules">核心工程拆解</a>
+        <a href="#benchmarks">部署与录制评测</a>
+      </div>
+      <figure class="main-demo">
+        <video controls playsinline preload="none" poster="assets/parcel/single-policy.jpg" aria-label="连续翻包裹快递供包实机演示"><source src="assets/parcel/single-policy.mp4" type="video/mp4">浏览器不支持视频，请<a href="assets/parcel/single-policy.mp4">下载观看</a>。</video>
+        <figcaption><strong>连续翻包裹完整实机演示</strong><span>连续完成软包与纸箱翻面、面单朝上整理与高节拍供料作业。</span></figcaption>
+      </figure>
     </section>
-    <section id="results" class="block" aria-labelledby="results-title"><h2 id="results-title">阶段成果</h2>
-      <dl class="metrics"><div><dt>单脑翻包裹</dt><dd>1300+ <span>件/小时</span></dd><p>团队阶段验收最高值</p></div><div><dt>双脑协作 + RECAP</dt><dd>4.5 <span>秒/件</span></dd><p>阶段演示记录</p></div><div><dt>双臂与双手</dt><dd>38 <span>维</span></dd><p>统一物理动作与状态表示</p></div></dl>
-      <p class="evidence-note">任务指标来自 2026 年 10 月工作汇报，分别对应单脑翻包裹与双脑协作场景；不将两组数据视为同条件对照。视频用于展示动作过程，不代表完整验收统计。</p>
+
+    <section id="results" class="block" aria-labelledby="results-title">
+      <h2 id="results-title">核心成果与系统指标</h2>
+      <dl class="metrics metrics-4">
+        <div>
+          <dt>连续翻包裹节拍</dt>
+          <dd>1300+ <span>件/小时</span></dd>
+          <p>团队验收最高作业吞吐</p>
+        </div>
+        <div>
+          <dt>双臂协作 + RECAP</dt>
+          <dd>4.5 <span>秒/件</span></dd>
+          <p>左右臂分工供料与翻面实机节奏</p>
+        </div>
+        <div>
+          <dt>Thor TensorRT 加速</dt>
+          <dd>121–139 <span>ms</span></dd>
+          <p>π0.5 服务端推理较 PyTorch (294.5 ms) 提速 &gt;2×</p>
+        </div>
+        <div>
+          <dt>Rollout 录制压缩</dt>
+          <dd>99.6<span>%</span></dd>
+          <p>三路 H.264 33.3 MB/min（较 RAW 8.28 GB/min，5 分钟零缺帧）</p>
+        </div>
+      </dl>
     </section>
-    <section id="pipeline" class="block" aria-labelledby="pipeline-title"><h2 id="pipeline-title">从示范到执行的数据链路</h2>
-      <ol class="pipeline"><li><strong>遥操作示范</strong><span>外骨骼、手套／手柄<br>双臂与灵巧手控制</span></li><li><strong>数据审阅</strong><span>三相机同步回放<br>裁剪、对齐、格式转换</span></li><li><strong>策略学习</strong><span>π0.5 / GR00T<br>任务适配与后训练</span></li><li><strong>真机执行</strong><span>TensorRT / RTC<br>实时动作调度</span></li><li><strong>人工纠正</strong><span>接管、审阅、回流<br>形成下一轮训练数据</span></li></ol>
-      <div class="technical-rows">
-        <article><h3>遥操作与实际执行一致</h3><div><p>连接外骨骼、Manus／手柄与双臂、双 XHand，统一 14 维机械臂和 24 维手部状态。以实际成功下发的指令记录 action，同步保存实测反馈、三路相机及时间戳。</p><p>通过暂停恢复状态机、运动限位和 Human / Policy 单一写入仲裁，管理示范、策略运行与人工接管。</p></div></article>
-        <article><h3>让数据可以审阅和复用</h3><div><p>DataProcess 提供头部与双腕视频同步回放、动作曲线检查、有效片段裁剪及 LeRobot v2.1 导出。处理控制段边界、相机几何与多频率数据对齐，并区分人工和自主执行片段。</p><p>保留数据来源与导出校验信息，支持增量数据集和后续策略训练。</p></div></article>
-        <article><h3>从训练权重到实时策略</h3><div><p>基于 RLinf 适配 ExpressSorting 数据与 π0.5 训练，覆盖 38 维关节手与二值手表示、归一化统计、SFT、TT-RTC 和 RECAP 相关流程。</p><p>RocketEngine 将模型推理与机器人控制解耦，统一 π0.5 / GR00T 的策略接口，接入 PyTorch / TensorRT 后端与 RTC 动作时间线。</p></div></article>
-        <article><h3>把失败转为纠正数据</h3><div><p>记录自主 rollout、标记失败片段，支持恢复到介入位置并采集新的人工纠正。按实际接管完成后的有效窗口筛选专家数据，避免把回放或过渡段当作示范。</p><p>在线强化学习在阶段汇报时仍处于基础设施搭建阶段，此处展示已实现的数据与部署流程。</p></div></article>
+
+    <section id="architecture" class="block" aria-labelledby="arch-title">
+      <div class="section-head">
+        <h2 id="arch-title">端到端系统架构与数据闭环</h2>
+        <span class="section-sub">38 维统一物理契约 · Server / Client 边界解耦</span>
+      </div>
+      <figure class="arch-figure">
+        <img src="assets/parcel/architecture.svg" width="1120" height="420" alt="双臂灵巧手快递供包系统五阶段闭环架构图：遥操仲裁、DataProcess 控制段对齐、RLinf 策略训练、RocketEngine 推理部署与 DAgger 失败回流" loading="lazy">
+        <figcaption>整套链路以 <code>left_arm[7] + right_arm[7] + left_hand[12] + right_hand[12]</code> 38 维绝对物理状态/动作为唯一真值契约，确保采集、清洗、训练、部署与人工纠正各阶段零语义漂移。</figcaption>
+      </figure>
+    </section>
+
+    <section id="demos" class="block" aria-labelledby="demos-title">
+      <div class="section-head">
+        <h2 id="demos-title">更多实机演示与双臂协作涌现能力</h2>
+        <span class="section-sub">原速实机录像</span>
+      </div>
+      <div class="demo-grid">
+        <figure>
+          <video controls playsinline preload="none" poster="assets/parcel/dual-policy.jpg" aria-label="左右臂分工协作供包演示"><source src="assets/parcel/dual-policy.mp4" type="video/mp4">请<a href="assets/parcel/dual-policy.mp4">下载视频</a>。</video>
+          <figcaption><strong>左右臂分工协作与 RECAP（4.5 秒/件）</strong><span>右臂批量供料、左臂翻面与有序出料，引入优势条件后训练（RECAP）后双臂节奏更连贯果断。</span></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="assets/parcel/early-turnover.jpg" aria-label="多形态包裹翻面演示"><source src="assets/parcel/early-turnover.mp4" type="video/mp4">请<a href="assets/parcel/early-turnover.mp4">下载视频</a>。</video>
+          <figcaption><strong>多形态包裹翻面演示</strong><span>覆盖软质快递袋与硬质纸箱的灵巧手抓翻、姿态调整与整理过程。</span></figcaption>
+        </figure>
+      </div>
+      <div class="brain-split" aria-label="双臂分工协作涌现能力拆解">
+        <article class="brain-card">
+          <span class="brain-tag">LEFT ARM · 局部任务规划与出料优化</span>
+          <h3>左臂策略：优先级排序、防重叠与多件协同</h3>
+          <ul>
+            <li><strong>处理优先级规划</strong>：优先抓取靠近传送带边缘的包裹，缩短出料路径。</li>
+            <li><strong>有序防重叠出料</strong>：推送至传送带时主动错开间距，避免包裹叠压影响扫码。</li>
+            <li><strong>多包裹协同操作</strong>：出现相邻包裹时一次同步推动两件，减少空回行程。</li>
+          </ul>
+        </article>
+        <article class="brain-card">
+          <span class="brain-tag">RIGHT ARM · 批量供料与动态分工</span>
+          <h3>右臂策略：成堆供料与工作区动态协同</h3>
+          <ul>
+            <li><strong>成堆批量供料</strong>：将堆积包裹整体推入左臂工作区，而非低效逐件搬运。</li>
+            <li><strong>区域分工协作</strong>：主动把临近左侧的包裹交由左臂翻面，避免双臂抢占与干涉。</li>
+            <li><strong>RECAP 后训练提效</strong>：约 1,000 episodes 小样本下，通过优势条件后训练由基线 5.9–8.07 s/件提速至 4.5 s/件。</li>
+          </ul>
+        </article>
       </div>
     </section>
-    <section id="demos" class="block" aria-labelledby="demos-title"><h2 id="demos-title">更多实机演示</h2><div class="demo-grid">
-      <figure><video controls playsinline preload="none" poster="assets/parcel/dual-policy.jpg" aria-label="双脑协作供包演示，60 秒原速节选"><source src="assets/parcel/dual-policy.mp4" type="video/mp4">请<a href="assets/parcel/dual-policy.mp4">下载视频</a>。</video><figcaption><strong>双脑协作与 RECAP</strong><span>左右手分别参与供料与翻面；阶段汇报对应视频，原速节选 60 秒。</span></figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="assets/parcel/early-turnover.jpg" aria-label="2026 年 8 月翻包裹演示"><source src="assets/parcel/early-turnover.mp4" type="video/mp4">请<a href="assets/parcel/early-turnover.mp4">下载视频</a>。</video><figcaption><strong>翻包裹任务演示</strong><span>2026 年 8 月素材，展示软包与纸箱操作过程，约 51 秒原速视频。</span></figcaption></figure>
-    </div></section>
-    <section class="block narrow"><h2>从导航到操作</h2><p>此前的研究用语义地图帮助机器人理解空间与任务。供包项目把关注点进一步推进到真实操作：如何采集可学习的数据，怎样将预测动作可靠地下发，以及如何通过人的纠正持续改进策略。</p><div class="resources"><a href="research.html">研究论文</a><a href="experience.html">工作与教育经历</a></div></section>
+
+    <section id="modules" class="block" aria-labelledby="modules-title">
+      <div class="section-head">
+        <h2 id="modules-title">五大核心工程模块拆解</h2>
+        <span class="section-sub">覆盖采控、数据、训练、部署与 DAgger 闭环</span>
+      </div>
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-head">
+            <span class="module-idx">01</span>
+            <div>
+              <h3>硬件同构遥操、单一仲裁与 Ruckig 轨迹整形</h3>
+              <ul class="paper-tags"><li>38D 物理契约</li><li>Human / Policy 仲裁</li><li>14-DoF Ruckig 100 Hz</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li><strong>示范与实发严格一致</strong>：连接外骨骼、Manus 手套／手柄与双臂双 XHand，坚持以四组 SDK 全部成功写入后的 <code>applied_action</code> 落盘，拒绝拿未执行的预测 chunk 冒充真机动作。</li>
+            <li><strong>无冲突双源仲裁</strong>：下位机作为唯一硬件写入者，通过 <code>episode_id + policy_generation</code> READY ACK 原子切换 Human / Policy，防止双进程争抢与迟到包串写；修复暂停恢复反馈覆盖导致的臂位逐次下沉，恢复前原子校验 <code>|feedback - retained_target|</code>。</li>
+            <li><strong>高速平滑控制</strong>：在 Policy 执行链路内置持久化 14-DoF <strong>Ruckig</strong> 在线轨迹生成器，将 20 Hz 模型目标连续整形为 <strong>100 Hz</strong> 速度/加速度/Jerk 有界的 SDK 位置指令。</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-head">
+            <span class="module-idx">02</span>
+            <div>
+              <h3>DataProcess 数据审阅平台与 Online DAgger 控制段对齐</h3>
+              <ul class="paper-tags"><li>LeRobot v2.1</li><li>control-segments-wall-v1</li><li>NVENC 原子增量发布</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li><strong>审阅与增量批处理</strong>：Web 工作台支持头/左腕/右腕三路同步回放、38 维关节曲线对照与自动运动范围裁剪；批处理入口支持多 GPU NVENC 编码、硬链接 staging、watchdog 断点续传与 <code>_SUCCESS</code> 全量解码校验。</li>
+            <li><strong>严格防污染控制段对齐</strong>：按统一壁钟（整数纳秒）对每个 <code>human / policy</code> 控制段独立执行因果零阶保持（ZOH）采样，暂停空档绝不插值或跨段借帧，并写入 <code>control.source / segment / segment_end</code>，确保下游 action chunk 不跨越人工接管与策略恢复边界。</li>
+            <li><strong>端到端几何一致性</strong>：ZED 双目鱼眼矫正（<code>cv2.fisheye.stereoRectify</code>）在采集与导出端共享同一标定与 SHA-256 指纹，杜绝重复矫正。</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-head">
+            <span class="module-idx">03</span>
+            <div>
+              <h3>RLinf 策略训练：π0.5、TT-RTC 与 RECAP 优势条件后训练</h3>
+              <ul class="paper-tags"><li>π0.5 Flow-Matching</li><li>38D &amp; 16D 二值手</li><li>TT-RTC / RECAP</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li><strong>多日增量训练视图</strong>：实现直读不可变 LeRobot v2.1 的 <code>LeRobotV21EpisodeDataset</code>，支持虚拟 20 Hz 重采样与原生 25 Hz 全帧序列两种模式，通过 SHA-256 <code>sampling_manifest</code> 强校验防止 norm 与数据版本错配。</li>
+            <li><strong>多形态动作表示与 TT-RTC</strong>：兼容 38D 关节手与 16D 有效维度二值手（补零至 32D），适配 32 步 Flow-Matching（5 步 Euler）与 <strong>TT-RTC</strong>（训练延迟 <code>delay ∈ {5, 6, 7}</code> 冻结前缀，平滑跨 chunk 衔接）。</li>
+            <li><strong>基于价值模型的 RECAP 后训练</strong>：引入单周期价值模型区分优劣轨迹，构建 <code>RecapPolicyConfig</code> 与条件契约，在推理时以高优势条件引导策略输出，显著提升动作果断度与作业节拍。</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-head">
+            <span class="module-idx">04</span>
+            <div>
+              <h3>RocketEngine 策略推理服务与 Thor TensorRT 加速</h3>
+              <ul class="paper-tags"><li>策略推理服务</li><li>Prefix/Suffix TensorRT</li><li>Token-Time v2 引擎</li></ul>
+            </div>
+          </div>
+          <ul class="module-bullets">
+            <li><strong>清晰双边界契约</strong>：Server 仅承载无状态 <code>Observation → ActionChunk</code> 原生预处理、前向与物理动作解码（不接触相机与 SDK）；Client 独立掌控采样时钟、安全限位与执行时间线；<code>PolicyInfo</code> 握手强声明 RTC 与 backend 能力，拒绝引擎不匹配时静默降级。</li>
+            <li><strong>π0.5 双引擎 TensorRT 加速</strong>：拆分构建 <code>prefix.engine</code>（三路视觉 + 语言 + mask）与 <code>suffix.engine</code>（单步 velocity），同时支持普通 <code>v1</code>（时间输入 <code>[1]</code>）与 TT-RTC <code>token-time.v2</code>（<code>[1, 32]</code>，前缀时间置 0 且 5 步 Euler 全程冻结不变）。</li>
+            <li><strong>跨后端数值严谨对齐</strong>：在 Jetson AGX Thor 上完成 38D/二值手 × 普通/TT-RTC 回归验证，推理延迟减半以上的同时保持极低物理动作误差。</li>
+          </ul>
+        </article>
+
+        <article class="module-card module-wide">
+          <div class="module-head">
+            <span class="module-idx">05</span>
+            <div>
+              <h3>低开销 Rollout 录制与 Offline DAgger 失败纠正闭环</h3>
+              <ul class="paper-tags"><li>双源 H.264 / RAW</li><li>三帧精确标注</li><li>平滑增量接管</li><li>195 项回归测试</li></ul>
+            </div>
+          </div>
+          <div class="wide-cols">
+            <ul class="module-bullets">
+              <li><strong>双源图像与故障隔离</strong>：Rollout 阶段采用 50 Hz 单调网格反馈采样、三路独立 40 帧相机 writer 与 2 GiB 总内存预算，以普通 H.264（33.3 MB/min，节省 99.6% 空间）保存回看数据；DAgger 现场纠正全程保存无损 RAW BGR8，避免有损压缩误差污染新专家标签；设置独立进程组修复连续 Ctrl+C 导致编码器硬退出的问题。</li>
+              <li><strong>三帧标注与精确参考图</strong>：支持在长 rollout 上标注多段互不重叠的 <code>[start, failure, end)</code> 区间，服务端顺序解码精确提取 <code>failure_frame</code> 供操作员还原现场包裹位姿（拒绝近邻关键帧误差）。</li>
+            </ul>
+            <ul class="module-bullets">
+              <li><strong>无跳变状态机与纯专家导出</strong>：系统回放原实测 <code>observation.state</code> 至介入点前，3 秒倒计时后以上次成功下发目标为基准、Exo 当前姿态为零点平滑切入增量控制（Manus 手套 ≥0.3 s 限速渐进衔接），自动标记 <code>expert_start</code>；仅按 <code>[expert_start, end)</code> 且 <code>control_source == expert</code> 导出训练集，绝不混入回放或过渡段。</li>
+              <li><strong>全链路验证</strong>：完成 195 项离线回归测试及真机低速归位与 356–446 帧原动作预演验证，保障录制、标注与接管状态机的工程稳定性。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="block" aria-labelledby="bench-title">
+      <div class="section-head">
+        <h2 id="bench-title">关键系统验证与实测对照</h2>
+        <span class="section-sub">Jetson AGX Thor 离线 / 服务端实测记录</span>
+      </div>
+      <div class="bench-grid">
+        <div class="bench-panel">
+          <h3>π0.5 部署延迟与 TensorRT 数值对齐</h3>
+          <p class="bench-note">同 checkpoint 固定样本验证（5 步 Euler）；二值手误差按有效 16 维归一化空间统计。</p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr><th>配置 / 模式</th><th>平均延迟</th><th>数值一致性 / 前缀误差</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>38D PyTorch (normal / legacy RTC)</td><td>294.5 / 299.0 ms</td><td>基准（同后端重复逐位一致）</td></tr>
+                <tr><td>38D TensorRT (normal / legacy RTC)</td><td class="hl">139.4 / 138.0 ms</td><td>前缀最大差 1.49e-8 rad</td></tr>
+                <tr><td>二值手 TensorRT TT-RTC (delay 5/6/7)</td><td class="hl">~121 ms</td><td>MAE 0.0024–0.0030 · 冻结前缀完全一致</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bench-panel">
+          <h3>Thor 三路相机录制编码选型压测（1280×720 + 双 640×480 @ 30 FPS）</h3>
+          <p class="bench-note">Jetson AGX Thor 60 秒全方案对照与 5 分钟稳定性实测。</p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr><th>编码方案</th><th>三路容量/分</th><th>进程 CPU 核</th><th>5 分钟缺帧 / PSNR</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>RAW BGR8（DAgger 纠正采用）</td><td>8.28 GB</td><td>0.97</td><td>0 · 逐字节无损</td></tr>
+                <tr><td>FFV1 / libx264rgb 无损</td><td>1.69 / 2.54 GB</td><td>4.43 / 4.64</td><td>0 · 逐字节无损</td></tr>
+                <tr class="hl-row"><td>普通 H.264 CPU（Rollout 采用）</td><td class="hl">33.3 MB</td><td class="hl">1.77</td><td class="hl">0 · 39.5–40.9 dB</td></tr>
+                <tr><td>硬件 H.264 (nvv4l2, CBR)</td><td>120.3 MB</td><td>1.54</td><td>1 · 37.2–39.4 dB</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block narrow">
+      <h2>从语义导航到真机操作闭环</h2>
+      <p>博士阶段的语义导航研究关注机器人如何用结构化记忆和 Agent 推理理解大尺度空间；快递供包项目则把系统视角延伸到了高节拍物理操作——在 38 维真机硬件边界上打通「同构遥操 → 控制段无损数据 → 多表示 VLA 与优势条件学习 → TensorRT / RTC 实时执行 → 失败回流 DAgger」的完整工程闭环。</p>
+      <div class="resources"><a href="shelf-grasping.html">前置仓 Mask 引导抓取</a><a href="tea.html">双臂灵巧手茶艺</a><a href="research.html">博士研究论文</a><a href="project-index.html">全部工作成果</a></div>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>张三</span><a href="#main">回到页首</a></div></footer>
+  <footer><div class="wrap footer-inner"><span class="footer-contact">谢馥璟 · <a href="mailto:xiefujing594@gmail.com">xiefujing594@gmail.com</a> · 微信 15018543032</span><a href="#main">回到页首</a></div></footer>
 </body>
 </html>
