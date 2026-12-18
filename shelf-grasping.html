@@ -116,7 +116,7 @@
 
       <ol class="pipeline">
         <li><strong>23 条真机示范</strong><span>覆盖三罐少量基线<br>混入 10–12.5% 帧</span></li>
-        <li><strong>数字孪生标定</strong><span>Newton / MuJoCo-Warp<br>物理与三相机对齐</span></li>
+        <li><strong>数字孪生重建</strong><span>Isaac Sim + 3DGRUT<br>3DGS 视觉与物理对齐</span></li>
         <li><strong>规划器抓取先验</strong><span>少量正确抓取轨迹<br>抬起前帧入状态库</span></li>
         <li><strong>512 并行状态 PPO</strong><span>无渲染 1,500 步/秒<br>50% 从先验帧重置</span></li>
         <li><strong>离线渲染蒸馏 DiT</strong><span>渲染三相机＋Cutie<br>混合训练视觉策略</span></li>
@@ -124,17 +124,25 @@
 
       <div class="r2s-twin-split">
         <figure class="r2s-dark-fig">
-          <img src="assets/shelf/real_vs_sim_3cam.jpg" width="1208" height="606" alt="真机与仿真数字孪生的头部、左腕、右腕三视角对齐对比" loading="lazy">
-          <figcaption><strong>三视角数字孪生对齐</strong>：上排为真机（头 / 左腕 / 右腕），下排为标定后的 RTX 仿真渲染；腕部相机校正后右腕可见罐帧率由 0/7 提至 7/7。</figcaption>
+          <video class="twin-replay-video" controls autoplay loop muted playsinline preload="metadata" poster="assets/shelf/r2s_real_vs_sim_v4e.jpg" aria-label="真机与新版 Isaac Sim + 3DGRUT 3DGS 数字孪生的头部、右腕、左腕三视角同步数采回放对比"><source src="assets/shelf/r2s_real_vs_sim_v4e.mp4" type="video/mp4">请<a href="assets/shelf/r2s_real_vs_sim_v4e.mp4">下载视频</a>观看。</video>
+          <figcaption><strong>新版三视角数字孪生数采回放（Episode 245）</strong>：左列真机、右列仿真（三行依次为头部 / 右腕 / 左腕）。Isaac Sim 渲染机械臂、桌面与罐体，3DGRUT 高斯溅射（3DGS）渲染真实房间背景；头部中位 PSNR 20.4 dB（SSIM 0.871）、左腕 22.6 dB（SSIM 0.912）、亮度匹配至 125/126（误差 &lt;1%）。</figcaption>
         </figure>
         <div class="r2s-twin-copy">
-          <h3>用真实策略检验孪生：不仅能排策略，还能剥离跟踪器定位根因</h3>
+          <h3>高保真 3DGS 数字孪生与真机策略闭环检验</h3>
           <ul>
+            <li><strong>Isaac Sim + 3DGRUT 视觉重建升级</strong>：以 1,228 帧真实图像训练房间 3DGS 并由 3DGRUT 按同相机位姿渲染合成到 Isaac Sim 机器人/罐体后方，头/左腕中位 PSNR 达 20.4 / 22.6 dB，亮度对齐误差 &lt;1%，纯真机训练的 <code>real23</code> 策略可直接在新场景中闭环抓起并稳定保持右侧罐（14 cm）。</li>
             <li><strong>底层物理审计与排错</strong>：修复手掌凸包 ~10 mm 虚假重叠、MuJoCo-Warp MultiCCD 4,500 N 爆飞、EPA 79.5 cm 虚假穿透，并由 Newton 切至 CG 求解器消除保持阶段 NaN。</li>
             <li><strong>闭环排序吻合</strong>：同一 DiT 在真机与仿真中逐罐表现一致（<code>real23</code> 右 0/5 vs 1/18、中 0/5 vs 0/18；<code>mixed189</code> 右 18% vs 22%、中 50% vs 33%）。</li>
             <li><strong>精准失败归因</strong>：真机右罐 4/5 次失败时 Mask 跳到中间罐，原以为是跟踪器所致；仿真给 <code>real23</code> 喂入完美真值 Mask 仍 13/18 次向左偏移碰撞，证明根因在策略本身。</li>
           </ul>
         </div>
+      </div>
+
+      <div class="r2s-wide-videos" style="margin-bottom:1.6rem">
+        <figure>
+          <video class="strip-3cam-video" controls autoplay loop muted playsinline preload="metadata" poster="assets/shelf/r2s_policy_real16_10.jpg" aria-label="纯真机数据训练的 real23 DiT 策略在新版 Isaac Sim + 3DGRUT 3DGS 场景中的三视角闭环推理"><source src="assets/shelf/r2s_policy_real16_10.mp4" type="video/mp4">请<a href="assets/shelf/r2s_policy_real16_10.mp4">下载视频</a>。</video>
+          <figcaption><strong>新版 3DGS 场景闭环策略推理（纯真机 <code>real23</code> DiT · Trial 10）</strong><span>仅使用真机数据训练的策略直接输入新版 Isaac Sim + 3DGRUT 合成三视角（头部含 Cutie 紫色目标 Mask / 左腕 / 右腕），在重建场景中零样本闭环完成右侧罐抓取并稳定抬起保持 14 cm。</span></figcaption>
+        </figure>
       </div>
 
       <div class="result-table-wrap">
