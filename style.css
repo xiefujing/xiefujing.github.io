@@ -190,7 +190,9 @@ figure{margin:0}video{display:block;width:100%;background:#030609;border:1px sol
 
 .shelf-page .demo-grid video.tall-video{aspect-ratio:16/9;object-fit:contain;background:#050a0f}
 .r2s-wide-videos{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:1.5rem}
+.r2s-wide-videos.r2s-featured-montage{margin-top:0;margin-bottom:1.65rem}
 .r2s-wide-videos figure{margin:0}
+.r2s-wide-videos video.montage-grid-video{aspect-ratio:2024/1682;width:100%;height:auto;max-height:46rem;object-fit:contain;background:#0e1117}
 .r2s-wide-videos video.wide-grid-video{aspect-ratio:1278/480;height:auto;max-height:24rem;background:#050a0f}
 .r2s-wide-videos video.strip-3cam-video{aspect-ratio:4/1;height:auto;max-height:20rem;background:#050a0f}
 .r2s-wide-videos figcaption{margin-top:.7rem}
